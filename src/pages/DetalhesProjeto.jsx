@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import portifolio_data from "../data/portifolio_data.json";
+import portfolio_data from "../data/portfolio_data.json";
 import Bubbles from "../components/Bubbles";
 import BotaoHero from "../components/BotaoHero";
 import TecnologiaHero from "../components/TecnologiaHero";
@@ -14,7 +14,7 @@ import "swiper/css/autoplay";
 
 function DetalhesProjeto() {
   const { id } = useParams();
-  const p = portifolio_data.projetos.find(
+  const p = portfolio_data.projetos.find(
     (proj) => proj.id === parseInt(id, 10)
   );
   const tecnologias = p.tecnologias || [];

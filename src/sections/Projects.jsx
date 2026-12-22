@@ -1,39 +1,39 @@
 import { useState } from "react";
-import BotaoPortifolio from "../components/BotaoPortifolio";
+import BotaoPortfolio from "../components/BotaoPortfolio";
 import SectionTitle from "../components/SectionTitle";
 import Projeto from "../components/Projeto";
 import Certificado from "../components/Certificado";
-import portifolio_data from "../data/portifolio_data.json";
+import portfolio_data from "../data/portfolio_data.json";
 import Tecnologia from "../components/Tecnologia";
 
 function Projects() {
   const [ativo, setAtivo] = useState("projetos");
-  const listaProjetos = portifolio_data["projetos"];
-  const listaCertificados = portifolio_data["certificados"];
-  const listaTecnologias = portifolio_data["tecnologias"];
+  const listaProjetos = portfolio_data["projetos"];
+  const listaCertificados = portfolio_data["certificados"];
+  const listaTecnologias = portfolio_data["tecnologias"];
   return (
     <section
       id="projects"
       className="h-fit min-h-200 flex flex-col items-center pb-[80px] sm:pb-[140px]"
     >
-      <SectionTitle nome="Portifólio" />
+      <SectionTitle nome="Portfólio" />
       <h2 className="text-center text-[15px] sm:text-[18px] font-medium text-[#A7A7A7]">
         Explore minha jornada através dos meus projetos, certificações e
         conhecimentos técnicos.
       </h2>
       {/* Botões */}
       <div className="mt-6 sm:mt-10 flex items-center justify-center gap-1 sm:gap-5 w-[95%] px-5 py-3 bg-[rgba(248,248,248,0.1)] rounded-[15px] border-[#444444] border-[1px]">
-        <BotaoPortifolio
+        <BotaoPortfolio
           nome="Projetos"
           ativo={ativo}
           onClick={() => setAtivo("projetos")}
         />
-        <BotaoPortifolio
+        <BotaoPortfolio
           nome="Certificados"
           ativo={ativo}
           onClick={() => setAtivo("certificados")}
         />
-        <BotaoPortifolio
+        <BotaoPortfolio
           nome="Tecnologias"
           ativo={ativo}
           onClick={() => setAtivo("tecnologias")}

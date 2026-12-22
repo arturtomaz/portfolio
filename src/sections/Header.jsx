@@ -32,7 +32,7 @@ function Header() {
             <div className="flex flex-1 justify-end gap-10">
               <LinkedinIcon />
               <GitHubIcon />
-              <InstagramIcon />
+              {/* <InstagramIcon /> */}
             </div>
           </div>
 
@@ -104,7 +104,7 @@ function Header() {
           <div className="flex gap-10 mt-8">
             <LinkedinIcon />
             <GitHubIcon />
-            <InstagramIcon />
+            {/* <InstagramIcon /> */}
           </div>
         </nav>
       </div>

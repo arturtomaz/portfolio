@@ -1,3 +1,4 @@
+import Aparecer from "../components/Aparecer";
 import { useState } from "react";
 import BotaoPortfolio from "../components/BotaoPortfolio";
 import SectionTitle from "../components/SectionTitle";
@@ -17,12 +18,12 @@ function Projects() {
       className="h-fit min-h-200 flex flex-col items-center pb-[80px] sm:pb-[140px]"
     >
       <SectionTitle nome="Portfólio" />
-      <h2 className="text-center text-[15px] sm:text-[18px] font-medium text-[#A7A7A7]">
+      <h2 className="text-center text-[15px] sm:text-[18px] font-medium text-texto-suave">
         Explore minha jornada através dos meus projetos, certificações e
         conhecimentos técnicos.
       </h2>
       {/* Botões */}
-      <div className="mt-6 sm:mt-10 flex items-center justify-center gap-1 sm:gap-5 w-[95%] px-5 py-3 bg-[rgba(248,248,248,0.1)] rounded-[15px] border-[#444444] border-[1px]">
+      <div className="mt-6 sm:mt-10 flex items-center justify-center gap-1 sm:gap-5 w-[95%] px-5 py-3 bg-texto/10 rounded-[15px] border-borda border-[1px]">
         <BotaoPortfolio
           nome="Projetos"
           ativo={ativo}
@@ -51,13 +52,17 @@ function Projects() {
     }`}
         >
           {ativo === "projetos" &&
-            listaProjetos.map((projeto, index) => (
-              <Projeto projeto={projeto} key={index} />
+            listaProjetos.map((projeto, i) => (
+              <Aparecer key={`projeto-${projeto.id}`} atraso={(i % 3) * 0.12}>
+                <Projeto projeto={projeto} />
+              </Aparecer>
             ))}
           {ativo === "certificados" && (
             <>
-              {listaCertificados.map((certificado, index) => (
-                <Certificado certificado={certificado} key={index} />
+              {listaCertificados.map((certificado, i) => (
+                <Aparecer key={`certificado-${certificado.id}`} de="zoom" atraso={(i % 3) * 0.12}>
+                  <Certificado certificado={certificado} />
+                </Aparecer>
               ))}
               {listaCertificados.length < 3 && (
                 <div className="text-center text-[18px] mt-10">
@@ -67,12 +72,10 @@ function Projects() {
             </>
           )}
           {ativo === "tecnologias" &&
-            listaTecnologias.map((tecnologia, index) => (
-              <Tecnologia
-                nome={tecnologia.nome}
-                key={index}
-                icone={tecnologia.icone}
-              />
+            listaTecnologias.map((tecnologia, i) => (
+              <Aparecer key={`tecnologia-${tecnologia.id}`} de="giro" atraso={(i % 6) * 0.07}>
+                <Tecnologia nome={tecnologia.nome} icone={tecnologia.icone} />
+              </Aparecer>
             ))}
         </div>
       </div>

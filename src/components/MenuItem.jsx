@@ -2,7 +2,7 @@ function MenuItem(props) {
     return (
         <li>
             <h1>
-                <a   href={props.link} className="text-[#DBEAB5] hover:text-[#F8F8F8] transition-colors duration-300">
+                <a   href={props.link} className="whitespace-nowrap text-verde-palido hover:text-texto transition-colors duration-300">
                     {props.name}
                 </a>
             </h1>

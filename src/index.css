@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --color-borda: #444444;
+  --color-fundo: #060b0a;
+  --color-verde-escuro: #35605a;
+  --color-verde: #88b876;
+  --color-verde-claro: #cdeb85;
+  --color-verde-palido: #dbeab5;
+  --color-texto: #f8f8f8;
+  --color-texto-suave: #a7a7a7;
+  --color-cartao: #2e3a2f;
+  --color-link: #51a2ff;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -8,7 +21,7 @@ body {
   margin: 0;
   box-sizing: border-box;
   font-family: "Inter", sans-serif;
-  color: #f8f8f8;
+  color: var(--color-texto);
   overflow-x: hidden;
 }
 :target {
@@ -33,9 +46,9 @@ body {
 
   background: linear-gradient(
     to right,
-    #35605a,
-    #88b876,
-    #cdeb85
+    var(--color-verde-escuro),
+    var(--color-verde),
+    var(--color-verde-claro)
   ); 
 
   filter: blur(
@@ -55,298 +68,88 @@ body {
   opacity: 1;
 }
 
-.txt-animado span {
-  position: relative;
+/* Cursor do texto digitando */
+.cursor-digitando {
   display: inline-block;
-  vertical-align: bottom;
-  overflow: hidden;
-  white-space: nowrap;
-  animation: escreverApagar 25s linear infinite;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  background: linear-gradient(to bottom, var(--color-verde-claro), var(--color-verde), var(--color-verde-escuro));
+  animation: piscar 1s step-end infinite;
 }
 
-.txt-animado span::before {
-  content: "Desenvolvedor Web";
-  animation: palavras 25s steps(1, end) infinite;
-  color: #f8f8f8;
-  padding-right: 10px;
-}
-
-.txt-animado span::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  min-width: 4px;
-  max-width: 4px;
-  background-image: linear-gradient(to bottom, #cdeb85, #88b876, #35605a);
-  animation: cursorEscreve 25s ease-in infinite;
-}
-
-@keyframes cursorEscreve {
-  0% {
-    width: 0;
-  }
-  5% {
-    width: 100%;
-  }
-  15% {
-    width: 100%;
-  }
-  20% {
-    width: 0;
-  }
-
-  25% {
-    width: 100%;
-  }
-  35% {
-    width: 100%;
-  }
-  40% {
-    width: 0;
-  }
-
-  45% {
-    width: 100%;
-  }
-  55% {
-    width: 100%;
-  }
-  60% {
-    width: 0;
-  }
-
-  65% {
-    width: 100%;
-  }
-  75% {
-    width: 100%;
+@keyframes piscar {
+  50% {
+    opacity: 0;
   }
 }
 
-@keyframes palavras {
-  0% {
-    content: "Desenvolvedor Web";
-  }
-  20% {
-    content: "Engenheiro de Software";
-  }
-  40% {
-    content: "Estudante de Computação";
-  }
-  60% {
-    content: "Entusiasta de Tecnologia";
-  }
-  80% {
-    content: "Programador Full Stack";
-  }
-  100% {
-    content: "Desenvolvedor Web";
-  }
-}
-
-@keyframes escreverApagar {
-  0% {
-    width: 0;
-  }
-  5% {
-    width: 100%;
-  }
-  15% {
-    width: 100%;
-  }
-  20% {
-    width: 0;
-  }
-
-  25% {
-    width: 100%;
-  }
-  35% {
-    width: 100%;
-  }
-  40% {
-    width: 0;
-  }
-
-  45% {
-    width: 100%;
-  }
-  55% {
-    width: 100%;
-  }
-  60% {
-    width: 0;
-  }
-
-  65% {
-    width: 100%;
-  }
-  75% {
-    width: 100%;
-  }
-  80% {
-    width: 0;
-  }
-
-  85% {
-    width: 100%;
-  }
-  95% {
-    width: 100%;
-  }
-  100% {
-    width: 0;
-  }
-}
-
-/* BUBBLES */
+/* BUBBLES
+   Sem filter: blur e animando só transform, para rodar bem no celular. */
 .blob-cont {
   position: fixed;
   top: 50%;
   left: 50%;
+  width: min(400px, 100vw);
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
-
-  width: 400px;
-  height: 400px;
-
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   opacity: 0.8;
-  overflow: visible;
 }
 
 .blob {
-  border-radius: 50%;
-  filter: blur(80px);
   position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--cor) 55%, transparent),
+    color-mix(in srgb, var(--cor) 25%, transparent) 50%,
+    transparent
+  );
+  will-change: transform;
 }
 
 .green {
-  background-color: #88b876;
-  top: 50%;
-  left: 30%;
-  height: 150px;
-  width: 150px;
+  --cor: var(--color-verde);
+  translate: -18% 0;
   animation: green 10s infinite alternate ease-in-out;
 }
 
 .dark-green {
-  background-color: #35605a;
-  top: 20%;
-  right: 30%;
-  height: 130px;
-  width: 180px;
+  --cor: var(--color-verde-escuro);
+  translate: 12% -16%;
   animation: dark-green 12s infinite alternate ease-in-out;
 }
 
 .light-green {
-  background-color: #cdeb85;
-  top: 70%;
-  right: 20%;
-  height: 130px;
-  width: 130px;
+  --cor: var(--color-verde-claro);
+  translate: 12% 16%;
   animation: light-green 14s infinite alternate ease-in-out;
 }
 
 @keyframes green {
-  0% {
-    top: 45%;
-    left: 25%;
-    transform: scale(1);
-  }
-  15% {
-    top: 60%;
-    left: 15%;
-    transform: scale(1.1);
-  } /* Descendo para a esquerda, mas não tão longe */
-  35% {
-    top: 30%;
-    left: 50%;
-    transform: scale(1.3);
-  } /* Subindo para a direita, mais contido */
-  55% {
-    top: 70%;
-    left: 35%;
-    transform: scale(1.05);
-  } /* Descendo novamente, mais centralizado */
-  75% {
-    top: 20%;
-    left: 15%;
-    transform: scale(1.25);
-  } /* Indo para o canto superior esquerdo, mais próximo */
-  100% {
-    top: 45%;
-    left: 25%;
-    transform: scale(1);
-  }
+  0%, 100% { transform: translate(-20%, 0%) scale(1); }
+  25% { transform: translate(-35%, 20%) scale(1.1); }
+  50% { transform: translate(15%, -20%) scale(1.3); }
+  75% { transform: translate(-30%, -30%) scale(1.2); }
 }
 
 @keyframes dark-green {
-  0% {
-    top: 15%;
-    right: 25%;
-    transform: scale(1.1);
-  }
-  15% {
-    top: 10%;
-    right: 40%;
-    transform: scale(0.95);
-  } /* Indo para o canto superior direito, mais contido */
-  35% {
-    top: 50%;
-    right: 15%;
-    transform: scale(1.2);
-  } /* Descendo para a esquerda, oposta à verde */
-  55% {
-    top: 30%;
-    right: 35%;
-    transform: scale(1.05);
-  } /* Subindo, cruzando a verde, mais central */
-  75% {
-    top: 60%;
-    right: 20%;
-    transform: scale(1.15);
-  } /* Indo para o canto inferior esquerdo, mais próximo */
-  100% {
-    top: 15%;
-    right: 25%;
-    transform: scale(1.1);
-  }
+  0%, 100% { transform: translate(10%, -25%) scale(1.1); }
+  25% { transform: translate(-15%, -30%) scale(0.95); }
+  50% { transform: translate(30%, 10%) scale(1.2); }
+  75% { transform: translate(20%, 25%) scale(1.15); }
 }
 
 @keyframes light-green {
-  0% {
-    top: 65%;
-    right: 15%;
-    transform: scale(1);
-  }
-  15% {
-    top: 50%;
-    right: 10%;
-    transform: scale(1.2);
-  } /* Subindo para a direita, se aproximando da verde */
-  35% {
-    top: 80%;
-    right: 30%;
-    transform: scale(1.35);
-  } /* Descendo para o canto inferior direito, mais contido */
-  55% {
-    top: 20%;
-    right: 15%;
-    transform: scale(1.1);
-  } /* Indo para o canto superior esquerdo, cruzando */
-  75% {
-    top: 40%;
-    right: 40%;
-    transform: scale(1.25);
-  } /* Indo para o centro-direita, se unindo às outras */
-  100% {
-    top: 65%;
-    right: 15%;
-    transform: scale(1);
-  }
+  0%, 100% { transform: translate(20%, 25%) scale(1); }
+  25% { transform: translate(30%, 5%) scale(1.2); }
+  50% { transform: translate(0%, 35%) scale(1.3); }
+  75% { transform: translate(-10%, -5%) scale(1.15); }
 }
 
 .truncate-text-2-lines {
@@ -360,13 +163,37 @@ body {
 
 .swiper-button-prev,
 .swiper-button-next {
-  color: #88b876 !important;
+  color: var(--color-verde) !important;
 }
 .swiper-pagination-bullet {
-  background: #88b876 !important;
+  background: var(--color-verde) !important;
   opacity: 0.3;
 }
 .swiper-pagination-bullet-active {
-  background: #88b876 !important;
+  background: var(--color-verde) !important;
   opacity: 1;
+}
+
+/* Foto da abertura */
+.flutuar {
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Para quem pede menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .blob,
+  .flutuar,
+  .cursor-digitando {
+    animation: none;
+  }
 }

@@ -37,7 +37,7 @@ function HeroArea() {
         </Aparecer>
         {/* Tecnologias Principais */}
         <div className="flex flex-wrap gap-y-3 gap-x-4 w-[95%]">
-          {["React", "Javascript", "Node.js", "PostgreSQL"].map((nome, i) => (
+          {["Vue", "React Native", "TypeScript", "PostgreSQL"].map((nome, i) => (
             <Aparecer key={nome} de="zoom" atraso={0.3 + i * 0.08}>
               <TecnologiaHero nome={nome} />
             </Aparecer>

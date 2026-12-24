@@ -21,46 +21,44 @@ function DetalhesProjeto() {
 
   if (!p) {
     return (
-      <div className="bg-[#060B0A] min-h-screen flex items-center justify-center">
+      <div className="bg-fundo min-h-screen flex items-center justify-center">
         <p className="text-xl">Projeto não encontrado.</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#060B0A] min-h-screen py-8 md:py-16">
-      <div className="hidden md:block">
-        <Bubbles />
-      </div>
+    <div className="isolate bg-fundo min-h-screen py-8 md:py-16">
+      <Bubbles />
       <div className="container mx-auto px-2 sm:px-4 lg:px-8">
         <div className="text-[12px] md:text-[16px] gap-4 md:gap-8 flex items-center">
           <Link
             to="/"
-            className="group bg-[#A7A7A7]/20 hover:bg-[#A7A7A7]/25 transition-colors duration-200 px-2 py-1 md:px-4 md:py-2 rounded-[10px]"
+            className="group bg-texto-suave/20 hover:bg-texto-suave/25 transition-colors duration-200 px-2 py-1 md:px-4 md:py-2 rounded-[10px]"
           >
             <p className="inline-block mr-1 group-hover:-translate-x-1 transition-transform duration-200">
               {"<-"}
             </p>
             Voltar
           </Link>
-          <p className="text-[#A7A7A7]">
+          <p className="text-texto-suave">
             <Link to="/">{"Projetos"}</Link>
             {" > "}
-            <span className="text-[#F8F8F8]">{p.nome}</span>
+            <span className="text-texto">{p.nome}</span>
           </p>
         </div>
         <div className="mt-8 md:mt-12 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Esquerda: Informações do Projeto */}
           <div className="flex-1">
-            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-[#DBEAB5] to-[#CDEB85] text-transparent bg-clip-text">
+            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-verde-palido to-verde-claro text-transparent bg-clip-text">
               {p.nome}
             </h1>
-            <p className="mt-4 text-[#A7A7A7] font-medium">{p.descricao}</p>
+            <p className="mt-4 text-texto-suave font-medium">{p.descricao}</p>
 
             <div className="mt-8">
               <h2 className="text-xl font-semibold flex items-center gap-2">
                 <svg
-                  fill="#CDEB85"
+                  fill="var(--color-verde-claro)"
                   width="24px"
                   height="24px"
                   viewBox="0 0 24 24"
@@ -129,7 +127,7 @@ function DetalhesProjeto() {
               </div>
             ) : (
               <div className="w-full aspect-video bg-white/5 rounded-lg flex items-center justify-center">
-                <p className="text-[#A7A7A7]">Nenhuma imagem disponível.</p>
+                <p className="text-texto-suave">Nenhuma imagem disponível.</p>
               </div>
             )}
           </div>

@@ -8,10 +8,8 @@ import Footer from "../sections/Footer";
 
 function Home() {
   return (
-    <div className="bg-[#060B0A] min-h-screen">
-      <div className="hidden md:block">
-        <Bubbles />
-      </div>
+    <div className="isolate bg-fundo min-h-screen">
+      <Bubbles />
       <Header />
       <main className="relative container mx-auto max-w-[95%]">
         <HeroArea />

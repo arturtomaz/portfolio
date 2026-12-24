@@ -20,8 +20,9 @@ O objetivo é apresentar meu trabalho de forma moderna, responsiva e minimalista
 ├── src
 │   ├── components   # Componentes reutilizáveis (ícones, botões, etc.)
 │   ├── sections     # Seções principais (Header, Hero, Projetos, Sobre, Contato, Footer)
-│   ├── assets       # Imagens e outros arquivos estáticos
+│   ├── pages        # Uma página por rota
+│   ├── data         # Projetos, certificados e tecnologias (JSON)
 │   └── App.jsx      # Componente raiz
 ├── public           # Arquivos públicos
 ├── package.json
-└── tailwind.config.js
+└── vite.config.js

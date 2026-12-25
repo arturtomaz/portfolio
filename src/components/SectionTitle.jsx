@@ -1,8 +1,16 @@
 import Aparecer from "./Aparecer";
-function SectionTitle(props) {
+
+function SectionTitle({ nome, subtitulo }) {
   return (
     <Aparecer de="zoom">
-      <h1 className="font-semibold text-[40px] sm:text-[50px] bg-gradient-to-r from-verde-escuro via-verde to-verde-claro text-transparent bg-clip-text">{props.nome}</h1>
+      <div className="flex flex-col gap-1.5 text-center lg:gap-2">
+        <h2 className="degrade text-[34px] leading-[44px] font-semibold lg:mx-auto lg:w-fit lg:text-[50px] lg:leading-[66px]">
+          {nome}
+        </h2>
+        <p className="text-[14px] leading-[21px] font-medium text-texto-suave lg:text-[18px] lg:leading-[22px]">
+          {subtitulo}
+        </p>
+      </div>
     </Aparecer>
   );
 }

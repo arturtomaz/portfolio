@@ -2,181 +2,239 @@
   "projetos": [
     {
       "id": 1,
-      "nome": "Site Portfólio",
-      "descricao": "Meu portfólio pessoal, criado para apresentar meus projetos, experiências e trajetória profissional de forma clara e moderna. O objetivo é reunir em um só lugar quem eu sou, o que faço e como entrar em contato comigo.",
-      "tecnologias": ["JavaScript", "React", "Vite", "Tailwind CSS", "JSON"],
-      "deploy": "arturtomaz-portfolio.vercel.app",
-      "github": "portfolio",
-      "caminho": "portfolio",
-      "imagens": [
-        "home.png",
-        "projects.png",
-        "home-mobile.png",
-        "menu-mobile.png"
-      ]
+      "provisorio": true,
+      "destaque": true,
+      "nome": "Projeto em destaque 1",
+      "descricao": "O que é o projeto e para quem ele foi feito, em uma ou duas frases.",
+      "tecnologias": [
+        "Tecnologia 1",
+        "Tecnologia 2"
+      ],
+      "deploy": "",
+      "github": "",
+      "caminho": "",
+      "imagens": [],
+      "problema": "Qual era o problema, para quem ele existia e por que valia a pena resolver.",
+      "oQueFiz": "O que você construiu, o seu papel no projeto e as principais decisões que tomou.",
+      "resultado": "O que mudou depois: números, uso real ou o que você aprendeu."
     },
     {
       "id": 2,
-      "nome": "Acomodações",
-      "descricao": "O projeto consiste em uma aplicação web que permite aos usuários visualizarem acomodações disponíveis e acessarem detalhes específicos. Desenvolvi o frontend em React e o backend em FastAPI, garantindo uma experiência fluida e responsiva.",
+      "provisorio": true,
+      "destaque": true,
+      "nome": "Projeto em destaque 2",
+      "descricao": "O que é o projeto e para quem ele foi feito, em uma ou duas frases.",
       "tecnologias": [
-        "Javascript",
-        "React",
-        "Python",
-        "FastAPI",
-        "JSON",
-        "Docker",
-        "Tailwind CSS"
+        "Tecnologia 1",
+        "Tecnologia 2"
       ],
-      "deploy": "acomodacoes.vercel.app",
-      "github": "Acomodacoes",
-      "caminho": "acomodacoes",
-      "imagens": [
-        "home.png",
-        "desktop-list.png",
-        "perfil.png",
-        "mobile-list.png"
-      ]
-    },
-    {
-      "id": 3,
-      "nome": "To-do List",
-      "descricao": "Esta é uma aplicação de To-Do List desenvolvido com React, projetado para adicionar, visualizar e excluir tarefas de forma simples e eficiente.",
-      "tecnologias": ["Javascript", "React", "Tailwind CSS", "Local Storage"],
-      "deploy": "arturtomaz-to-do-react.vercel.app",
-      "github": "to-do-react",
-      "caminho": "to-do-list",
-      "imagens": ["home.png", "details.png"]
-    },
-    {
-      "id": 4,
-      "nome": "Cadastro de Usuários",
-      "descricao": "Este é um sistema de cadastro de usuários composto por um frontend e um backend, permitindo gerenciar registros de maneira eficiente.",
-      "tecnologias": [
-        "Javascript",
-        "React",
-        "Tailwind CSS",
-        "Node.js",
-        "Express",
-        "MongoDB"
-      ],
-      "deploy": "cadastro-frontend.vercel.app",
-      "github": "cadastro-frontend",
-      "caminho": "cadastro-usuarios",
-      "imagens": ["home.png"]
-    },
-    {
-      "id": 5,
-      "nome": "Burger Web",
-      "descricao": "Uma landing page simples e responsiva para uma hamburgueria, criada com React e estilizada com CSS puro. O projeto foca exclusivamente na interface visual, sem integração com backend. Este projeto foi desenvolvido como parte do curso HTML5 e CSS3 da B7Web. No curso, a implementação é feita apenas com HTML e CSS, mas optei por recriá-lo utilizando React para maior organização.",
-      "tecnologias": ["Javascript", "React", "CSS", "JSON"],
-      "deploy": "burger-web-project.vercel.app",
-      "github": "burger-web",
-      "caminho": "burgerweb",
-      "imagens": ["home.png", "search.png", "mobile.png"]
-    },
-    {
-      "id": 6,
-      "nome": "Pizzaria",
-      "descricao": "Frontend de um sistema web para pedidos de uma pizzaria, incluindo uma interface de usuário responsiva e interativa.",
-      "tecnologias": ["Javascript", "HTML", "CSS", "JSON"],
-      "deploy": "arturtomaz.github.io/Pizzaria/",
-      "github": "Pizzaria",
-      "caminho": "pizzaria",
-      "imagens": [
-        "desktop.png",
-        "carrinho-desktop.png",
-        "mobile.png",
-        "carrinho-mobile.png"
-      ]
+      "deploy": "",
+      "github": "",
+      "caminho": "",
+      "imagens": [],
+      "problema": "Qual era o problema, para quem ele existia e por que valia a pena resolver.",
+      "oQueFiz": "O que você construiu, o seu papel no projeto e as principais decisões que tomou.",
+      "resultado": "O que mudou depois: números, uso real ou o que você aprendeu."
     }
   ],
-  "certificados": [
+  "experiencias": [
     {
-      "id": 1,
-      "nome": "EstagioLSC.jpg"
+      "id": "blueticket",
+      "cargo": "Estágio em Desenvolvimento Front End",
+      "empresa": "Blueticket",
+      "periodo": "01/2026 – hoje",
+      "descricao": "Desenvolvi o modo 100% offline do app de validação de ingressos e a validação em lote, que saiu de cerca de 2 s por ingresso para instantânea.",
+      "foto": {
+        "src": "/fotos/blueticket.webp",
+        "alt": "Artur em frente ao painel de 20 anos da Blueticket"
+      },
+      "fotos": []
     },
     {
-      "id": 2,
-      "nome": "HTML5-CSS3.png"
+      "id": "autojun",
+      "cargo": "Diretor de Projetos e Desenvolvedor Web",
+      "empresa": "Autojun",
+      "periodo": "04/2025 – 08/2026",
+      "descricao": "Liderei 13 projetos de software, mais de R$ 38 mil em soluções, coordenando um time de 30 pessoas. Como diretor, ajudei a empresa a crescer de 9 para 31 membros.",
+      "destaque": true,
+      "foto": {
+        "src": "/fotos/autojun.webp",
+        "alt": "Artur em um evento com a camiseta da Autojun"
+      },
+      "fotos": [
+        {
+          "src": "/fotos/autojun-palco.webp",
+          "alt": "Equipes da Autojun reunidas em um palco"
+        },
+        {
+          "src": "/fotos/autojun-time.webp",
+          "alt": "Time da Autojun em uma confraternização"
+        },
+        {
+          "src": "/fotos/autojun-plateia.webp",
+          "alt": "Artur na plateia de um evento"
+        }
+      ]
     },
     {
-      "id": 3,
-      "nome": "WEG.jpg"
-    },
-    {
-      "id": 4,
-      "nome": "StartupSummit.jpg"
-    },
-    {
-      "id": 5,
-      "nome": "ConCEJ.jpg"
-    },
-    {
-      "id": 6,
-      "nome": "JS-Avançado.png"
+      "id": "lsc",
+      "cargo": "Estágio em Modelagem e Automação de Processos",
+      "empresa": "Lab. de Sistemas de Conhecimento · UFSC",
+      "periodo": "11/2024 – 06/2025",
+      "descricao": "Modelagem e automação da triagem e do agendamento das clínicas odontológicas da UFSC, que já beneficiaram mais de 3.500 pacientes.",
+      "logo": true,
+      "foto": {
+        "src": "/fotos/lsc.webp",
+        "alt": "Logo do Laboratório de Sistemas de Conhecimento"
+      },
+      "fotos": []
     }
   ],
-  "tecnologias": [
-    {
-      "id": 1,
-      "nome": "HTML",
-      "icone": "html.svg"
-    },
-    {
-      "id": 2,
-      "nome": "CSS",
-      "icone": "css.svg"
-    },
-    {
-      "id": 3,
-      "nome": "JavaScript",
-      "icone": "javascript.svg"
-    },
-    {
-      "id": 4,
-      "nome": "Tailwind CSS",
-      "icone": "tailwindcss.svg"
-    },
-    {
-      "id": 5,
-      "nome": "React",
-      "icone": "react.svg"
-    },
-    {
-      "id": 6,
-      "nome": "Node.js",
-      "icone": "nodejs.svg"
-    },
-    {
-      "id": 7,
-      "nome": "Python",
-      "icone": "python.svg"
-    },
-    {
-      "id": 8,
-      "nome": "Django",
-      "icone": "django.svg"
-    },
-    {
-      "id": 9,
-      "nome": "MongoDB",
-      "icone": "mongo.svg"
-    },
-    {
-      "id": 10,
-      "nome": "TypeScript",
-      "icone": "typescript.svg"
-    },
-    {
-      "id": 11,
-      "nome": "PostgreSQL",
-      "icone": "postgresql.svg"
-    },
-    {
-      "id": 12,
-      "nome": "Docker",
-      "icone": "docker.svg"
-    }
-  ]
+  "stack": {
+    "principais": [
+      "typescript",
+      "react",
+      "vue",
+      "react-native",
+      "nodejs",
+      "python",
+      "fastapi",
+      "postgresql",
+      "docker",
+      "aws",
+      "figma"
+    ],
+    "areas": [
+      {
+        "nome": "Front-end",
+        "itens": [
+          {
+            "id": "html",
+            "nome": "HTML",
+            "icone": "html.svg"
+          },
+          {
+            "id": "css",
+            "nome": "CSS",
+            "icone": "css.svg"
+          },
+          {
+            "id": "javascript",
+            "nome": "JavaScript",
+            "icone": "javascript.svg"
+          },
+          {
+            "id": "typescript",
+            "nome": "TypeScript",
+            "icone": "typescript.svg"
+          },
+          {
+            "id": "react",
+            "nome": "React",
+            "icone": "react.svg"
+          },
+          {
+            "id": "vue",
+            "nome": "Vue",
+            "icone": "vue.svg"
+          },
+          {
+            "id": "react-native",
+            "nome": "React Native",
+            "icone": "react.svg"
+          },
+          {
+            "id": "tailwindcss",
+            "nome": "Tailwind",
+            "icone": "tailwindcss.svg"
+          }
+        ]
+      },
+      {
+        "nome": "Back-end",
+        "itens": [
+          {
+            "id": "nodejs",
+            "nome": "Node.js",
+            "icone": "nodejs.svg"
+          },
+          {
+            "id": "python",
+            "nome": "Python",
+            "icone": "python.svg"
+          },
+          {
+            "id": "fastapi",
+            "nome": "FastAPI",
+            "icone": "fastapi.svg"
+          },
+          {
+            "id": "django",
+            "nome": "Django",
+            "icone": "django.svg",
+            "iconeClaro": "django-claro.svg"
+          },
+          {
+            "id": "cplusplus",
+            "nome": "C / C++",
+            "icone": "cplusplus.svg"
+          }
+        ]
+      },
+      {
+        "nome": "Banco de dados",
+        "itens": [
+          {
+            "id": "postgresql",
+            "nome": "PostgreSQL",
+            "icone": "postgresql.svg",
+            "iconeClaro": "postgresql-claro.svg"
+          },
+          {
+            "id": "mysql",
+            "nome": "MySQL",
+            "icone": "mysql.svg",
+            "iconeClaro": "mysql-claro.svg"
+          },
+          {
+            "id": "mongodb",
+            "nome": "MongoDB",
+            "icone": "mongodb.svg"
+          },
+          {
+            "id": "sqlite",
+            "nome": "SQLite",
+            "icone": "sqlite.svg"
+          }
+        ]
+      },
+      {
+        "nome": "Ferramentas",
+        "itens": [
+          {
+            "id": "docker",
+            "nome": "Docker",
+            "icone": "docker.svg"
+          },
+          {
+            "id": "aws",
+            "nome": "AWS",
+            "icone": "aws.svg",
+            "iconeClaro": "aws-claro.svg"
+          },
+          {
+            "id": "figma",
+            "nome": "Figma",
+            "icone": "figma.svg"
+          },
+          {
+            "id": "bpmn",
+            "nome": "BPMN",
+            "icone": "bpmn.svg",
+            "iconeClaro": "bpmn-claro.svg"
+          }
+        ]
+      }
+    ]
+  }
 }

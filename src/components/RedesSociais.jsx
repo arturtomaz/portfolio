@@ -1,9 +1,10 @@
+import links from "../data/links.json";
 import GitHubIcon from "./icons/GitHubIcon";
 import LinkedinIcon from "./icons/LinkedinIcon";
 
 const redes = [
-  { nome: "LinkedIn", href: "https://linkedin.com/in/arturtomaz", Icone: LinkedinIcon },
-  { nome: "GitHub", href: "https://github.com/arturtomaz", Icone: GitHubIcon },
+  { nome: "LinkedIn", href: links.linkedin.url, Icone: LinkedinIcon },
+  { nome: "GitHub", href: links.github.url, Icone: GitHubIcon },
 ];
 
 function RedesSociais() {
@@ -17,9 +18,9 @@ function RedesSociais() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={rede.nome}
-        className="gradient-shadow"
+        className="brilho-icone flex h-9 w-9 items-center justify-center rounded-[10px] bg-superficie text-texto lg:rounded-[5px]"
       >
-        <Icone className="w-[35px] h-[35px] text-texto bg-fundo rounded-[5px]" />
+        <Icone className="h-5 w-5" />
       </a>
     );
   });

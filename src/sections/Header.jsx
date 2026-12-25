@@ -1,110 +1,147 @@
-import BarraProgresso from "../components/BarraProgresso";
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLocation } from "react-router-dom";
 import ArturTribeck from "../components/ArturTribeck";
+import BarraProgresso from "../components/BarraProgresso";
+import BotaoTema from "../components/BotaoTema";
+import MenuCelular from "../components/MenuCelular";
 import MenuItem from "../components/MenuItem";
 import RedesSociais from "../components/RedesSociais";
+import FecharIcon from "../components/icons/FecharIcon";
+import MenuIcon from "../components/icons/MenuIcon";
+import menu from "../data/menu.json";
+
+const SECOES = ["home", "experience", "projects", "stack", "about", "contact"];
+const COMPUTADOR = "(width >= 64rem)";
+
+// Id do item do menu que corresponde ao que está na tela.
+function useSecaoAtiva() {
+  const { pathname } = useLocation();
+  const naHome = pathname === "/";
+  const [secao, setSecao] = useState("home");
+
+  useEffect(() => {
+    if (!naHome) return;
+    let quadro = 0;
+
+    // Vale a última seção que já passou de 40% da tela; no fim da página, a última.
+    const medir = () => {
+      quadro = 0;
+      const secoes = SECOES.map((id) => document.getElementById(id)).filter(Boolean);
+      const noFim =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const linha = window.innerHeight * 0.4;
+      const atual = noFim
+        ? secoes.at(-1)
+        : secoes.findLast((elemento) => elemento.getBoundingClientRect().top <= linha);
+      if (atual) setSecao(atual.id);
+    };
+    const agendar = () => {
+      quadro ||= requestAnimationFrame(medir);
+    };
+
+    agendar();
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar);
+    return () => {
+      cancelAnimationFrame(quadro);
+      window.removeEventListener("scroll", agendar);
+      window.removeEventListener("resize", agendar);
+    };
+  }, [naHome]);
+
+  // Stack não está no menu: conta como Projetos.
+  if (naHome) return secao === "stack" ? "projects" : secao;
+  return pathname.startsWith("/projetos/") ? "projects" : null;
+}
+
+function assinarRolagem(avisar) {
+  window.addEventListener("scroll", avisar, { passive: true });
+  return () => window.removeEventListener("scroll", avisar);
+}
+
+const lerRolagem = () => window.scrollY > 0;
 
 function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [menuAberto, setMenuAberto] = useState(false);
+  const botaoMenu = useRef(null);
+  const ativo = useSecaoAtiva();
+  const rolou = useSyncExternalStore(assinarRolagem, lerRolagem);
+  const fechar = () => setMenuAberto(false);
 
-  const handleLinkClick = () => {
-    setIsMenuOpen(false);
+  useEffect(() => {
+    if (!menuAberto) return;
+
+    const raiz = document.documentElement;
+    const computador = window.matchMedia(COMPUTADOR);
+    const aoTeclar = (evento) => {
+      if (evento.key !== "Escape") return;
+      setMenuAberto(false);
+      botaoMenu.current?.focus();
+    };
+    const aoMudarLargura = () => {
+      if (computador.matches) setMenuAberto(false);
+    };
+
+    raiz.style.overflow = "hidden";
+    window.addEventListener("keydown", aoTeclar);
+    computador.addEventListener("change", aoMudarLargura);
+    return () => {
+      raiz.style.overflow = "";
+      window.removeEventListener("keydown", aoTeclar);
+      computador.removeEventListener("change", aoMudarLargura);
+    };
+  }, [menuAberto]);
+
+  // O menu cobre a página: se o foco sair do header, ele fecha.
+  const aoPerderFoco = (evento) => {
+    const destino = evento.relatedTarget;
+    if (destino && !evento.currentTarget.contains(destino)) fechar();
   };
 
   return (
-    <>
-      {/* --- HEADER --- */}
-      <div className="sticky top-0 mx-auto z-50 backdrop-blur-2xl bg-fundo/50 lg:px-10">
-        <header className="flex justify-between items-center px-2 py-5 relative z-50">
-          <ArturTribeck />
+    <header className="sticky top-0 z-50" onBlur={aoPerderFoco}>
+      <div className="relative z-10 flex h-17 items-center justify-between px-6 lg:h-19 lg:px-12">
+        {/* No topo da página o fundo some, para as bolhas passarem sem emenda. */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 -z-10 bg-fundo/50 backdrop-blur-2xl transition-opacity duration-300 motion-reduce:transition-none ${
+            rolou ? "opacity-100" : "opacity-0"
+          }`}
+        />
 
-          {/* --- MENU DESKTOP --- */}
-          <div className="hidden lg:flex flex-2 items-center gap-10">
-            <nav className="flex-1">
-              <ul className="flex gap-15">
-                <MenuItem name="Home" link="#home" />
-                <MenuItem name="Projetos" link="#projects" />
-                <MenuItem name="Sobre mim" link="#about" />
-                <MenuItem name="Contato" link="#contact" />
-              </ul>
-            </nav>
-            <div className="flex flex-1 justify-end gap-10">
-              <RedesSociais />
-            </div>
-          </div>
+        <ArturTribeck onClick={fechar} />
 
-          <div className="lg:hidden z-50">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-white focus:outline-none cursor-pointer"
-              aria-label="Abrir menu"
-            >
-              {isMenuOpen ? (
-                <svg
-                  className="w-6 h-6 transition-all duration-300 ease-in-out transform rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  className="w-6 h-6 transition-all duration-300 ease-in-out"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16m-7 6h7"
-                  />
-                </svg>
-              )}
-            </button>
-          </div>
-        </header>
-        <BarraProgresso />
-      </div>
-
-      {/* --- MENU MOBILE FIXO --- */}
-      <div
-        className={`
-          lg:hidden fixed top-0 left-0 w-full h-full bg-fundo/50 backdrop-blur-2xl z-20
-          overflow-hidden transition-transform duration-500 ease-in-out
-          ${isMenuOpen ? "translate-x-0" : "translate-x-full"}
-        `}
-      >
-        <nav className="flex flex-col items-start px-4 pt-24 pb-8">
-          <ul className="flex flex-col items-start gap-8">
-            <div onClick={handleLinkClick}>
-              <MenuItem name="Home" link="#home" />
-            </div>
-            <div onClick={handleLinkClick}>
-              <MenuItem name="Projetos" link="#projects" />
-            </div>
-            <div onClick={handleLinkClick}>
-              <MenuItem name="Sobre mim" link="#about" />
-            </div>
-            <div onClick={handleLinkClick}>
-              <MenuItem name="Contato" link="#contact" />
-            </div>
+        <nav aria-label="Principal" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+          <ul className="flex gap-12">
+            {menu.map((item) => (
+              <MenuItem key={item.id} item={item} ativo={item.id === ativo} />
+            ))}
           </ul>
-          <div className="flex gap-10 mt-8">
+        </nav>
+
+        <div className="flex items-center gap-3.5 lg:gap-7">
+          <BotaoTema />
+          <div className="hidden gap-7 lg:flex">
             <RedesSociais />
           </div>
-        </nav>
+          <button
+            ref={botaoMenu}
+            type="button"
+            onClick={() => setMenuAberto(!menuAberto)}
+            className="brilho-icone flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] bg-superficie text-texto lg:hidden"
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            aria-controls="menu-celular"
+          >
+            {menuAberto ? <FecharIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+          </button>
+        </div>
+
+        {!menuAberto && <BarraProgresso />}
       </div>
-    </>
+
+      <MenuCelular aberto={menuAberto} ativo={ativo} aoEscolher={fechar} />
+    </header>
   );
 }
 

@@ -15,7 +15,7 @@ function GaleriaProjeto({ projeto }) {
         projeto={projeto}
         arquivo={provisorio ? undefined : imagens[ativa]}
         alt={`${nome}, tela ${ativa + 1}`}
-        className="brilho-foto aspect-video w-full rounded-[15px] text-[13px] lg:text-[14px]"
+        className="aspect-video shadow-(--brilho-tela) w-full rounded-[15px] text-[13px] lg:text-[14px]"
       />
 
       {telas.length > 1 && (

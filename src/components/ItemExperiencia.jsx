@@ -15,7 +15,7 @@ function ItemExperiencia({ experiencia }) {
     experiencia;
   const [fotoAberta, setFotoAberta] = useState(null);
   const moldura = `brilho-foto size-[180px] rounded-full lg:size-[260px] ${
-    destaque ? "border-3 border-verde" : ""
+    destaque ? "outline-3 -outline-offset-3 outline-verde" : ""
   }`;
 
   return (

@@ -30,7 +30,7 @@ function About() {
       largura="max-w-[1200px]"
       className="pb-20 lg:pt-9 lg:pb-[100px]"
     >
-      <Bolha className="top-[492px] -left-40 lg:top-[240px] lg:-left-[220px]" />
+      <Bolha className="top-[429px] -left-40 lg:top-[240px] lg:-left-[220px]" />
       <Bolha className="top-[340px] -right-[180px] hidden lg:block" />
 
       <div className="mx-auto mt-7 flex max-w-[600px] flex-col gap-7 lg:mt-[88px] lg:max-w-none lg:flex-row lg:items-start lg:gap-[8.333%]">
@@ -61,7 +61,7 @@ function About() {
               width="260"
               height="260"
               loading="lazy"
-              className="brilho-foto aspect-square w-full rounded-full border-[3px] border-verde object-cover lg:border-4"
+              className="brilho-foto aspect-square w-full rounded-full object-cover outline-[3px] -outline-offset-3 outline-verde lg:outline-4 lg:-outline-offset-4"
             />
           </Aparecer>
         </div>

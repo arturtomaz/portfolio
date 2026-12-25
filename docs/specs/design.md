@@ -22,8 +22,8 @@ Declaradas em `src/index.css`; use pelo nome (`bg-fundo`, `text-destaque`).
 | `fundo` | `#060B0A` | `#F8F9F5` | fundo das páginas |
 | `superficie` | `#060B0A` | `#FFFFFF` | botões com brilho |
 | `painel` | `#0D1412` | `#FFFFFF` | janela da stack, atalhos do contato |
-| `formulario` | texto a 5% (`#0D1412` no celular) | `#EDF1E8` | fundo do formulário |
-| `campo` | texto a 7% | `#FFFFFF` | campos do formulário |
+| `formulario` | texto a 6% (`#0D1412` no celular) | `#EDF1E8` | fundo do formulário |
+| `campo` | texto a 8% (7% no celular) | `#FFFFFF` | campos do formulário |
 | `cartao` | verde-escuro a 15% | `#EDF1E8` | cartões da stack |
 | `imagem` | `#2E3A2F` | `#E3E9DC` | espaço reservado de imagem |
 | `etiqueta` | texto a 10% | verde-escuro a 7% (branco no celular) | etiquetas |

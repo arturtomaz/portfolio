@@ -2,7 +2,7 @@
 function InputContact({ multilinha = false, ...props }) {
   const Campo = multilinha ? "textarea" : "input";
   const altura = multilinha
-    ? "h-[150px] resize-none py-[15px] lg:h-[210px] lg:py-4"
+    ? "h-[150px] resize-none py-[13px] lg:h-[210px] lg:py-3.5"
     : "h-[50px] lg:h-[54px]";
 
   return (

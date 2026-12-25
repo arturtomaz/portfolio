@@ -3,7 +3,8 @@ import GitHubIcon from "./icons/GitHubIcon";
 import LinkedinIcon from "./icons/LinkedinIcon";
 import LinkedinQuadradoIcon from "./icons/LinkedinQuadradoIcon";
 
-// No menu do celular, o design usa o LinkedIn quadrado; no computador, só as letras.
+// No menu do celular, o design usa o LinkedIn quadrado; no computador, só as letras,
+// maiores para compensar a margem interna do desenho.
 function LinkedinDoTamanho() {
   return (
     <>
@@ -13,10 +14,9 @@ function LinkedinDoTamanho() {
   );
 }
 
-// Os desenhos têm margem interna: o tamanho compensa para bater com o design.
 const redes = [
   { nome: "LinkedIn", href: links.linkedin.url, Icone: LinkedinDoTamanho },
-  { nome: "GitHub", href: links.github.url, Icone: GitHubIcon, tamanho: "h-6 w-6 shrink-0 lg:h-[26px] lg:w-[26px]" },
+  { nome: "GitHub", href: links.github.url, Icone: GitHubIcon, tamanho: "h-5 w-5 shrink-0 lg:h-[22px] lg:w-[22px]" },
 ];
 
 function RedesSociais() {

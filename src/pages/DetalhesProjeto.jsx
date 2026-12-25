@@ -49,7 +49,7 @@ function DetalhesProjeto() {
         <nav aria-label="Trilha" className="flex items-center gap-4 lg:gap-6">
           <LinkSecao
             secao="projects"
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-[10px] border border-borda bg-etiqueta px-3.5 text-[13px] transition-colors duration-200 hover:border-verde lg:h-[38px] lg:px-[18px] lg:text-[14px]"
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-[10px] border border-borda bg-etiqueta px-[13px] text-[13px] transition-colors duration-200 hover:border-verde lg:h-[38px] lg:px-[17px] lg:text-[14px]"
           >
             <SetaEsquerdaIcon className="size-[15px] lg:size-4" />
             Voltar

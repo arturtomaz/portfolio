@@ -35,7 +35,7 @@ function Stack() {
               type="button"
               aria-haspopup="dialog"
               onClick={() => setJanelaAberta(true)}
-              className="brilho flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] bg-superficie text-[12px] leading-[15px] font-semibold lg:h-[140px] lg:gap-3.5 lg:rounded-[15px] lg:text-[16px] lg:leading-[19px]"
+              className="brilho flex h-24 shadow-(--brilho-cartao) w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] bg-superficie text-[12px] leading-[15px] font-semibold lg:h-[140px] lg:gap-3.5 lg:rounded-[15px] lg:text-[16px] lg:leading-[19px]"
             >
               <MaisIcon className="size-[34px] text-realce lg:size-[52px]" />
               Ver tudo

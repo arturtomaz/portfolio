@@ -39,6 +39,8 @@
   --brilho-icone: -4px 0 12px #35605ad9, 0 0 10px #88b87680, 4px 0 12px #cdeb8599;
   --brilho-forte: -8px 0 22px #35605a, 0 0 16px #88b876b3, 8px 0 22px #cdeb85cc;
   --brilho-foto: -8px 0 22px #35605abf, 8px 0 22px #cdeb8566;
+  --brilho-tela: var(--brilho-foto);
+  --brilho-cartao: var(--brilho-botao);
 }
 
 :root[data-tema="claro"] {
@@ -66,7 +68,8 @@
 
 @media (width >= 64rem) {
   :root {
-    --color-formulario: rgb(248 248 248 / 0.05);
+    --color-formulario: rgb(248 248 248 / 0.06);
+    --color-campo: rgb(248 248 248 / 0.08);
     --degrade-logo: linear-gradient(to right, #cdeb85, #88b876, #35605a);
     --degrade-menu: linear-gradient(to right, #88b876, #abd27e, #cdeb85);
     --degrade-software: linear-gradient(to right, #f8f8f8, #def0b3 80%, #cdeb85 95%);
@@ -74,6 +77,7 @@
     --brilho-botao: -6px 0 16px #35605ad9, 0 0 12px #88b87680, 6px 0 16px #cdeb8599;
     --brilho-icone: -5px 0 14px #35605acc, 5px 0 14px #cdeb858c;
     --brilho-foto: -12px 0 34px #35605abf, 12px 0 34px #cdeb8566;
+    --brilho-tela: -10px 0 28px #35605abf, 10px 0 28px #cdeb8566;
   }
 
   :root[data-tema="claro"] {
@@ -83,6 +87,7 @@
     --degrade-software: linear-gradient(to right, #0f1a16, #2d524c 80%, #35605a 95%);
     --degrade-developer: linear-gradient(to right, #35605a, #659464 70%, #7aaa68);
     --brilho-foto: -12px 0 34px #35605a66, 12px 0 34px #a0c86473;
+    --brilho-cartao: -6px 0 16px #35605a66, 6px 0 16px #a0c86473;
   }
 }
 

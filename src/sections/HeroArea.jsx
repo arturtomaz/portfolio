@@ -20,7 +20,7 @@ function HeroArea() {
 
       <Aparecer de="giro" atraso={0.2} className="w-[260px] shrink-0 lg:w-[min(550px,39vw)]">
         <img
-          className="flutuar aspect-square w-full"
+          className="flutuar aspect-square w-full rounded-full"
           src="/fotos/abertura.webp"
           alt="Artur sorrindo em frente a um totem de Ciência da Computação, numa rua"
           width="580"

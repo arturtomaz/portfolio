@@ -73,21 +73,24 @@ function Header() {
 
     const raiz = document.documentElement;
     const computador = window.matchMedia(COMPUTADOR);
+    const fecharMenu = () => setMenuAberto(false);
     const aoTeclar = (evento) => {
       if (evento.key !== "Escape") return;
-      setMenuAberto(false);
+      fecharMenu();
       botaoMenu.current?.focus();
     };
     const aoMudarLargura = () => {
-      if (computador.matches) setMenuAberto(false);
+      if (computador.matches) fecharMenu();
     };
 
     raiz.style.overflow = "hidden";
     window.addEventListener("keydown", aoTeclar);
+    window.addEventListener("popstate", fecharMenu);
     computador.addEventListener("change", aoMudarLargura);
     return () => {
       raiz.style.overflow = "";
       window.removeEventListener("keydown", aoTeclar);
+      window.removeEventListener("popstate", fecharMenu);
       computador.removeEventListener("change", aoMudarLargura);
     };
   }, [menuAberto]);
@@ -137,7 +140,7 @@ function Header() {
           </button>
         </div>
 
-        {!menuAberto && <BarraProgresso />}
+        {rolou && !menuAberto && <BarraProgresso />}
       </div>
 
       <MenuCelular aberto={menuAberto} ativo={ativo} aoEscolher={fechar} />

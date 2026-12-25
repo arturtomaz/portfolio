@@ -1,14 +1,16 @@
-function InputContact(props) {
+// Campo obrigatório do formulário de contato. Com `multilinha`, vira área de texto.
+function InputContact({ multilinha = false, ...props }) {
+  const Campo = multilinha ? "textarea" : "input";
+  const altura = multilinha
+    ? "h-[150px] resize-none py-[15px] lg:h-[210px] lg:py-4"
+    : "h-[50px] lg:h-[54px]";
+
   return (
-    <div>
-      <input
-        className="w-full bg-texto/10 rounded-[15px] text-[12px] sm:text-[15px] border-texto-suave/20 border-[1px] hover:border-verde-claro px-4 py-2 sm:px-8 sm:py-4 focus:outline-2 focus:outline-verde transition-all duration-200"
-        type={props.type}
-        name={props.name}
-        placeholder={props.placeholder}
-        required
-      />
-    </div>
+    <Campo
+      className={`block w-full rounded-[14px] border border-borda-suave bg-campo px-[17px] text-[14px] text-texto transition-colors duration-200 placeholder:text-texto-suave hover:border-verde-claro focus:outline-2 focus:outline-verde lg:rounded-[15px] lg:px-[23px] lg:text-[15px] ${altura}`}
+      required
+      {...props}
+    />
   );
 }
 

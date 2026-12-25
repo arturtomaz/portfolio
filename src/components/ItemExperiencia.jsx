@@ -1,4 +1,6 @@
+import { useState } from "react";
 import Aparecer from "./Aparecer";
+import JanelaFoto from "./JanelaFoto";
 
 // Ponto da linha do tempo. O brilho muda entre os temas e não tem token próprio.
 const pontoComum =
@@ -7,9 +9,11 @@ const pontoAceso =
   "bg-realce shadow-[0_0_20px_var(--color-verde-claro)] [[data-tema=claro]_&]:shadow-[0_0_18px_var(--color-verde)]";
 
 // Uma experiência: foto redonda e texto. No computador, fica ao lado da linha do tempo.
+// As fotos menores abrem ampliadas ao clicar.
 function ItemExperiencia({ experiencia }) {
   const { cargo, empresa, periodo, descricao, foto, fotos, logo, destaque } =
     experiencia;
+  const [fotoAberta, setFotoAberta] = useState(null);
   const moldura = `brilho-foto size-[180px] rounded-full lg:size-[260px] ${
     destaque ? "border-3 border-verde" : ""
   }`;
@@ -66,22 +70,33 @@ function ItemExperiencia({ experiencia }) {
           </p>
           {fotos.length > 0 && (
             <ul className="flex gap-3 lg:mt-1.5">
-              {fotos.map((extra) => (
+              {fotos.map((extra, indice) => (
                 <li key={extra.src} className="min-w-0 flex-1 lg:flex-none">
-                  <img
-                    src={extra.src}
-                    alt={extra.alt}
-                    width={120}
-                    height={84}
-                    loading="lazy"
-                    className="h-[72px] w-full rounded-xl object-cover lg:h-[84px] lg:w-[120px] lg:rounded-[15px]"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setFotoAberta(indice)}
+                    aria-label={`Ampliar foto: ${extra.alt}`}
+                    className="block w-full cursor-zoom-in rounded-xl transition-transform duration-300 motion-safe:hover:scale-105 lg:w-[120px] lg:rounded-[15px]"
+                  >
+                    <img
+                      src={extra.src}
+                      alt=""
+                      width={120}
+                      height={84}
+                      loading="lazy"
+                      className="h-[72px] w-full rounded-[inherit] object-cover lg:h-[84px]"
+                    />
+                  </button>
                 </li>
               ))}
             </ul>
           )}
         </div>
       </Aparecer>
+
+      {fotos.length > 0 && (
+        <JanelaFoto fotos={fotos} indice={fotoAberta} aoMudar={setFotoAberta} />
+      )}
     </li>
   );
 }

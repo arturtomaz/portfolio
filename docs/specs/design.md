@@ -61,6 +61,7 @@ Objetivo: dar vida sem atrasar a leitura.
 - O conteúdo nunca depende da animação para aparecer.
 - Entrada de itens: componente `Aparecer` (biblioteca Motion, aprovada). Efeitos simples continuam em CSS.
 - As bolhas coloridas da abertura seguem o mouse no computador. As demais (`Bolha`) ficam paradas.
+- As fotos menores da experiência abrem ampliadas ao clicar (`JanelaFoto`, pedido de 25/12/2026, fora do design).
 - As fotos da experiência não giram por enquanto (decisão de 25/12/2026).
 
 ## Acessibilidade

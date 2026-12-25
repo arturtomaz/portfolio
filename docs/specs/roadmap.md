@@ -8,7 +8,7 @@ Status: `a fazer`, `fazendo`, `pronto`.
 |---|---|---|---|
 | Base | Tema, dados, Home, componentes compartilhados, `vercel.json` e specs | compartilhados (ver [paralelo.md](paralelo.md)) | pronto |
 | A | Header, menu do celular, botão de tema e Abertura | `sections/Header.jsx`, `sections/HeroArea.jsx`, `components/`: `ArturTribeck`, `MenuItem`, `RedesSociais`, `BarraProgresso`, `Bubbles`, `TextoDigitando`, `BotaoTema`, `MenuCelular` | pronto |
-| B | Experiência | `sections/Experiencia.jsx`, `components/ItemExperiencia.jsx` | pronto |
+| B | Experiência | `sections/Experiencia.jsx`, `components/`: `ItemExperiencia`, `JanelaFoto` | pronto |
 | C | Projetos e página de detalhes | `sections/Projects.jsx`, `pages/DetalhesProjeto.jsx`, `components/`: `Projeto`, `ImagemProjeto`, `GaleriaProjeto`, `LinhaProjeto` | pronto |
 | D | Stack e janela "Toda a stack" | `sections/Stack.jsx`, `components/`: `Tecnologia`, `JanelaStack` | pronto |
 | E | Sobre mim, Contato e rodapé | `sections/About.jsx`, `sections/Contato.jsx`, `sections/Footer.jsx`, `components/`: `Selecao`, `InputContact`, `AtalhoContato` | pronto |

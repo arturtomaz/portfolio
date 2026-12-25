@@ -19,7 +19,7 @@ Regras para código novo ou reescrito. O código antigo se ajusta nas tarefas do
 - `id` é único dentro de cada lista.
 - Todo projeto tem: `id`, `nome`, `destaque`, `descricao`, `tecnologias`, `deploy`, `github`, `caminho`, `imagens`, `problema`, `oQueFiz`, `resultado`.
 - `provisorio: true` marca um projeto ainda sem conteúdo: a tela mostra os espaços reservados. Ao preencher, apague o campo. Sem ele, botão sem link não aparece.
-- `experiencias`: `id`, `cargo`, `empresa`, `periodo`, `descricao`, `foto`, `fotos`; `logo: true` quando a imagem é um logo.
+- `experiencias`: `id`, `cargo`, `empresa`, `periodo`, `descricao`, `foto`, `fotos` (cada uma com `src`, a miniatura, e `grande`, a que abre ao clicar); `logo: true` quando a imagem é um logo.
 - `stack.principais` lista os `id` da grade; `stack.areas` tem todos os itens da janela. `iconeClaro` é opcional, para o tema claro.
 
 ## Navegação

@@ -1,49 +1,19 @@
-import { useEffect, useId, useRef } from "react";
+import { useId } from "react";
+import useJanela from "../hooks/useJanela";
 import useTema from "../hooks/useTema";
 import FecharIcon from "./icons/FecharIcon";
 import Tecnologia from "./Tecnologia";
 
-const foraDaJanela = ({ currentTarget, clientX, clientY }) => {
-  const { left, right, top, bottom } = currentTarget.getBoundingClientRect();
-  return clientX < left || clientX > right || clientY < top || clientY > bottom;
-};
-
 // Janela com todas as tecnologias, por área. Em tela pequena, ocupa a tela toda.
 function JanelaStack({ areas, aberta, aoFechar }) {
-  const janela = useRef(null);
-  const apertouFora = useRef(false);
+  const janela = useJanela(aberta, aoFechar);
   const idTitulo = useId();
   const { tema } = useTema();
 
-  // Abre como modal e trava a rolagem do fundo, compensando a barra que some.
-  useEffect(() => {
-    if (!aberta) return;
-    const dialogo = janela.current;
-    const raiz = document.documentElement;
-    const larguraDaBarra = window.innerWidth - raiz.clientWidth;
-    raiz.style.overflow = "hidden";
-    raiz.style.paddingRight = `${larguraDaBarra}px`;
-    dialogo.showModal();
-
-    return () => {
-      raiz.style.overflow = "";
-      raiz.style.paddingRight = "";
-      dialogo.close();
-    };
-  }, [aberta]);
-
   return (
     <dialog
-      ref={janela}
+      {...janela}
       aria-labelledby={idTitulo}
-      onClose={aoFechar}
-      onPointerDown={(evento) => {
-        apertouFora.current = foraDaJanela(evento);
-      }}
-      onClick={(evento) => {
-        if (apertouFora.current && foraDaJanela(evento)) aoFechar();
-        apertouFora.current = false;
-      }}
       className={`m-auto h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-fundo text-texto transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none starting:translate-y-4 starting:opacity-0 lg:h-[660px] lg:max-h-[calc(100dvh-48px)] lg:w-[1020px] lg:max-w-[calc(100%-32px)] lg:rounded-[20px] lg:bg-painel lg:shadow-[var(--brilho-foto)] ${
         tema === "claro" ? "backdrop:bg-[#0f1a1673]" : "backdrop:bg-[#000000b8]"
       }`}

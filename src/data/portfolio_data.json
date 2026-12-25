@@ -64,14 +64,17 @@
       "fotos": [
         {
           "src": "/fotos/autojun-palco.webp",
+          "grande": "/fotos/autojun-palco-grande.webp",
           "alt": "Equipes da Autojun reunidas em um palco"
         },
         {
           "src": "/fotos/autojun-time.webp",
+          "grande": "/fotos/autojun-time-grande.webp",
           "alt": "Time da Autojun em uma confraternização"
         },
         {
           "src": "/fotos/autojun-plateia.webp",
+          "grande": "/fotos/autojun-plateia-grande.webp",
           "alt": "Artur na plateia de um evento"
         }
       ]

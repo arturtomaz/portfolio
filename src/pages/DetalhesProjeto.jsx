@@ -40,7 +40,7 @@ function DetalhesProjeto() {
     // No computador em tema claro, o design usa botão e etiquetas brancos, e não esverdeados.
     <div
       key={projeto.id}
-      className="relative px-6 py-5 lg:pt-16 lg:pb-16 lg:[--color-etiqueta:rgb(from_var(--color-campo)_r_g_b/calc(alpha*1.43))]"
+      className="relative px-6 py-5 lg:pt-16 lg:pb-16 [--color-etiqueta:var(--color-etiqueta-neutra)]"
     >
       <Bolha className="-top-2 -left-[180px] lg:top-3 lg:-left-[200px]" />
       <Bolha className="top-[632px] -right-[145px] lg:top-[452px] lg:-right-[160px]" />

@@ -9,12 +9,6 @@ import SetaDiagonalIcon from "../components/icons/SetaDiagonalIcon";
 
 const tecnologias = ["Vue", "TypeScript", "React Native", "PostgreSQL"];
 
-// Os degradês mudam com o tamanho e o tema (light-dark: claro, escuro).
-const SOFTWARE =
-  "bg-[linear-gradient(to_right,var(--color-texto)_30%,var(--degrade-3))] lg:bg-[linear-gradient(to_right,var(--color-texto),light-dark(color-mix(in_srgb,var(--color-verde-escuro)_80%,var(--color-texto)),color-mix(in_srgb,var(--color-verde-claro)_60%,var(--color-texto)))_80%,light-dark(var(--color-verde-escuro),var(--color-verde-claro))_95%)]";
-const DEVELOPER =
-  "degrade lg:bg-[linear-gradient(to_right,var(--degrade-1),light-dark(color-mix(in_srgb,var(--degrade-3)_70%,var(--degrade-1)),var(--degrade-2))_70%,light-dark(var(--degrade-3),color-mix(in_srgb,var(--degrade-3)_36%,var(--degrade-2))))]";
-
 function HeroArea() {
   return (
     <section
@@ -37,11 +31,11 @@ function HeroArea() {
       <div className="flex w-full min-w-0 flex-col gap-[18px] lg:max-w-[580px] lg:flex-1 lg:gap-6">
         <Aparecer de="esquerda">
           <h1 className="cursor-default text-[46px] leading-[52px] font-bold lg:text-[80px] lg:leading-[82px] lg:font-semibold">
-            <span className={`block bg-clip-text text-transparent lg:w-fit ${SOFTWARE}`}>
+            <span className="degrade block bg-(image:--degrade-software) lg:w-fit">
               Software
             </span>
             {/* A folga embaixo impede o degradê de cortar o "p". */}
-            <span className={`block lg:mt-0.5 lg:-mb-2 lg:w-fit lg:pb-2 ${DEVELOPER}`}>
+            <span className="degrade block bg-(image:--degrade-developer) lg:mt-0.5 lg:-mb-2 lg:w-fit lg:pb-2">
               Developer
             </span>
           </h1>

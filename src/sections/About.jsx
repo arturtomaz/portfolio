@@ -83,7 +83,7 @@ function About() {
               </p>
             </Aparecer>
             <Aparecer de="zoom" atraso={0.2} className="w-full max-w-[470px] p-[5px]">
-              <Selecao className="bg-[color:light-dark(color-mix(in_srgb,var(--color-verde)_20%,transparent),color-mix(in_srgb,var(--color-verde)_15%,transparent))] px-3 pt-2 pb-[11px] lg:px-4 lg:pb-2.5">
+              <Selecao className="bg-selecao px-3 pt-2 pb-[11px] lg:px-4 lg:pb-2.5">
                 <p className="text-[17px] leading-[21px] font-semibold text-realce lg:text-[20px] lg:leading-6">
                   Ciência da Computação
                 </p>
@@ -107,7 +107,7 @@ function About() {
           </div>
 
           <Aparecer>
-            <div className="flex flex-wrap items-center gap-2 lg:gap-2.5 lg:[--color-etiqueta:light-dark(var(--color-superficie),color-mix(in_srgb,var(--color-texto)_10%,transparent))] xl:flex-nowrap">
+            <div className="flex flex-wrap items-center gap-2 lg:gap-2.5 [--color-etiqueta:var(--color-etiqueta-neutra)] xl:flex-nowrap">
               <IdiomasIcon className="hidden size-5 shrink-0 text-destaque lg:block" />
               <ul aria-label="Idiomas" className="contents">
                 {IDIOMAS.map((idioma) => (

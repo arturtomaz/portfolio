@@ -5,13 +5,13 @@ import Bolha from "../components/Bolha";
 import CurriculoIcon from "../components/icons/CurriculoIcon";
 import EnviarIcon from "../components/icons/EnviarIcon";
 import GitHubIcon from "../components/icons/GitHubIcon";
-import LinkedinIcon from "../components/icons/LinkedinIcon";
+import LinkedinQuadradoIcon from "../components/icons/LinkedinQuadradoIcon";
 import InputContact from "../components/InputContact";
 import Secao from "../components/Secao";
 import links from "../data/links.json";
 
 const ATALHOS = [
-  { titulo: "LinkedIn", ...links.linkedin, icone: LinkedinIcon },
+  { titulo: "LinkedIn", ...links.linkedin, icone: LinkedinQuadradoIcon },
   { titulo: "GitHub", ...links.github, icone: GitHubIcon },
   { titulo: "Meu currículo", ...links.curriculo, icone: CurriculoIcon },
 ];
@@ -72,7 +72,7 @@ function Contato() {
           </div>
         </Aparecer>
 
-        <div className="rounded-[15px] bg-[color:light-dark(var(--color-formulario),var(--color-painel))] p-[18px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:bg-formulario lg:p-9">
+        <div className="rounded-[15px] bg-formulario p-[18px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-9">
           <form onSubmit={handleSubmit} className="flex flex-col gap-3 lg:gap-4">
             <Aparecer de="esquerda">
               <InputContact

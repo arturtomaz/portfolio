@@ -22,7 +22,7 @@ function Selecao({ alcas = "cantos", tamanhoAlca = "size-2.5", className = "", c
         <span
           key={posicao}
           aria-hidden="true"
-          className={`absolute -translate-x-1/2 -translate-y-1/2 border-2 border-verde-escuro bg-[color:light-dark(var(--color-fundo),var(--color-texto))] ${tamanhoAlca} ${posicao}`}
+          className={`absolute -translate-x-1/2 -translate-y-1/2 border-2 border-verde-escuro bg-alca ${tamanhoAlca} ${posicao}`}
         />
       ))}
     </div>

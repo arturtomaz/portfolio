@@ -22,11 +22,14 @@ Declaradas em `src/index.css`; use pelo nome (`bg-fundo`, `text-destaque`).
 | `fundo` | `#060B0A` | `#F8F9F5` | fundo das páginas |
 | `superficie` | `#060B0A` | `#FFFFFF` | botões com brilho |
 | `painel` | `#0D1412` | `#FFFFFF` | janela da stack, atalhos do contato |
-| `formulario` | texto a 5% | `#EDF1E8` | fundo do formulário |
+| `formulario` | texto a 5% (`#0D1412` no celular) | `#EDF1E8` | fundo do formulário |
 | `campo` | texto a 7% | `#FFFFFF` | campos do formulário |
 | `cartao` | verde-escuro a 15% | `#EDF1E8` | cartões da stack |
 | `imagem` | `#2E3A2F` | `#E3E9DC` | espaço reservado de imagem |
 | `etiqueta` | texto a 10% | verde-escuro a 7% (branco no celular) | etiquetas |
+| `etiqueta-neutra` | texto a 10% | `#FFFFFF` | etiquetas de Sobre mim e dos detalhes |
+| `selecao` | verde a 15% | verde a 20% | caixa do curso |
+| `alca` | `#F8F8F8` | igual | alças da caixa de seleção |
 | `borda` | `#444444` | `#CBD6C4` | bordas de etiquetas |
 | `borda-suave` | cinza a 20% | `#CBD6C4` | campos, atalhos, linha do rodapé |
 | `texto` | `#F8F8F8` | `#0F1A16` | texto principal |
@@ -35,6 +38,8 @@ Declaradas em `src/index.css`; use pelo nome (`bg-fundo`, `text-destaque`).
 | `realce` | `#CDEB85` | `#35605A` | curso, "+", pontos acesos |
 | `sobre-verde` | `#060B0A` | `#0F1A16` | texto sobre botão verde |
 | `verde-escuro` / `verde` / `verde-claro` | `#35605A` / `#88B876` / `#CDEB85` | iguais | gradientes e detalhes |
+
+Degradês de um só texto (`--degrade-logo`, `--degrade-menu`, `--degrade-software`, `--degrade-developer`) também são variáveis do `index.css`: use `degrade bg-(image:--degrade-logo)`.
 
 Classes prontas: `degrade` (texto em gradiente), `brilho` e `brilho-icone` (botões), `brilho-foto` (fotos e imagens), `bolha`.
 

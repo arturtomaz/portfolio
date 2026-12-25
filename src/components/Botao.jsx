@@ -5,7 +5,7 @@ const BASE =
   "brilho inline-flex h-[46px] items-center justify-center gap-2 rounded-[10px] bg-superficie text-[15px] text-texto lg:h-[38px]";
 
 // Botão com o brilho verde. Use um destino: `secao` (Home), `para` (rota),
-// `href` (site externo) ou `onClick`. Sem destino, só ocupa o lugar.
+// `href` (site externo) ou `onClick`. Sem destino, só ocupa o lugar e não reage ao mouse.
 function Botao({ secao, para, href, onClick, className = "", children, ...resto }) {
   const classes = `${BASE} ${className}`;
 
@@ -45,7 +45,7 @@ function Botao({ secao, para, href, onClick, className = "", children, ...resto 
     );
   }
   return (
-    <span className={classes} {...resto}>
+    <span className={`${classes} pointer-events-none`} {...resto}>
       {children}
     </span>
   );

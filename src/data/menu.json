@@ -1,0 +1,22 @@
+[
+  {
+    "id": "home",
+    "nome": "Home"
+  },
+  {
+    "id": "experience",
+    "nome": "Experiência"
+  },
+  {
+    "id": "projects",
+    "nome": "Projetos"
+  },
+  {
+    "id": "about",
+    "nome": "Sobre mim"
+  },
+  {
+    "id": "contact",
+    "nome": "Contato"
+  }
+]

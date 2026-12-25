@@ -10,8 +10,9 @@ const MOLA = { stiffness: 1.5, damping: 3.5 };
 
 const limitar = (valor) => Math.max(-LIMITE, Math.min(LIMITE, valor));
 
-// Bolhas do fundo. No computador, vão devagar na direção do mouse.
-function Bubbles() {
+// Bolhas da abertura. No computador, vão devagar na direção do mouse.
+// A posição vem de `className`.
+function Bubbles({ className = "" }) {
   const semMovimento = useReducedMotion();
   const alvoX = useMotionValue(0);
   const alvoY = useMotionValue(0);
@@ -32,7 +33,7 @@ function Bubbles() {
   }, [semMovimento, alvoX, alvoY]);
 
   return (
-    <div className="blob-cont" aria-hidden="true">
+    <div className={`blob-cont ${className}`} aria-hidden="true">
       <Motion.div className="relative h-full w-full" style={{ x, y }}>
         <div className="green blob"></div>
         <div className="light-green blob"></div>

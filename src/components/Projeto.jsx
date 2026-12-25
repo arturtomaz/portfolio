@@ -1,45 +1,64 @@
-import { Link } from 'react-router-dom';
-import LinkExternoIcon from './icons/LinkExternoIcon';
+import Aparecer from "./Aparecer";
+import Botao from "./Botao";
+import Etiqueta from "./Etiqueta";
+import ImagemProjeto from "./ImagemProjeto";
+import SetaDiagonalIcon from "./icons/SetaDiagonalIcon";
+import SetaDireitaIcon from "./icons/SetaDireitaIcon";
 
-function Projeto(props) {
-  const p = props.projeto;
+// Projeto em destaque na Home. `invertido` põe a imagem à direita no computador.
+function Projeto({ projeto, invertido }) {
+  const { id, nome, descricao, tecnologias, deploy, imagens, provisorio } = projeto;
+
   return (
-    <div className="group h-[100%] p-5 rounded-[15px] bg-cartao transition-colors duration-200 border-[2px] border-[transparent] hover:border-verde">
-      <div className="overflow-hidden rounded-[15px] h-[170px]">
-        <img
-          className="w-full h-full object-cover content-center text-center transition-transform duration-300 transform origin-center group-hover:scale-110"
-          loading="lazy"
-          src={`/projects-images/${p.caminho}/${p.imagens[0]}`}
-          alt="Imagem indisponível no momento."
+    <article
+      className={`group flex flex-col gap-7 lg:items-center lg:gap-12 ${
+        invertido ? "lg:flex-row-reverse" : "lg:flex-row"
+      }`}
+    >
+      <Aparecer de={invertido ? "direita" : "esquerda"} className="lg:min-w-0 lg:flex-[560]">
+        <ImagemProjeto
+          projeto={projeto}
+          arquivo={imagens[0]}
+          alt={`${nome}, tela 1`}
+          className="brilho-foto h-[190px] w-full rounded-[15px] text-[13px] transition-transform duration-300 motion-safe:group-hover:scale-[1.02] sm:aspect-[7/4] sm:h-auto lg:text-[14px]"
         />
-      </div>
-      <div className="mt-3 flex flex-col justify-between">
-        {/* Descrição */}
-        <div>
-          <h1 className="text-[20px] font-bold bg-gradient-to-r from-verde-palido from-[0%] to-verde-claro to-[40%] text-transparent bg-clip-text">
-            {p.nome}
-          </h1>
-          <p className="text-texto-suave text-[15px] font-medium mt-2 truncate-text-2-lines">
-            {p.descricao || "A descrição do projeto não está disponível. Por favor, verifique mais tarde."}
+      </Aparecer>
+
+      <Aparecer atraso={0.12} className="lg:min-w-0 lg:flex-[492]">
+        <div className="flex flex-col gap-3">
+          <h3 className="text-[20px] leading-6 font-semibold lg:text-[30px] lg:leading-9">
+            {nome}
+          </h3>
+          <p className="text-[14px] leading-[23px] lg:text-[17px] lg:leading-[30px] lg:font-light">
+            {descricao}
           </p>
+          <div className="flex flex-wrap gap-2">
+            {tecnologias.map((tecnologia) => (
+              <Etiqueta key={tecnologia}>{tecnologia}</Etiqueta>
+            ))}
+          </div>
+          <div className="flex gap-4 lg:gap-8 lg:pt-[18px]">
+            {(provisorio || deploy) && (
+              <Botao
+                href={deploy ? `https://${deploy}` : undefined}
+                className="flex-1 lg:max-w-[150px]"
+              >
+                Site Demo
+                <SetaDiagonalIcon className="size-4" />
+              </Botao>
+            )}
+            <Botao
+              para={`/projetos/${id}`}
+              aria-label={`Detalhes de ${nome}`}
+              className="flex-1 lg:max-w-[150px]"
+            >
+              Detalhes
+              <SetaDireitaIcon className="size-4" />
+            </Botao>
+          </div>
         </div>
-        {/* Botões */}
-        <div className="text-[13px] sm:text-[16px] mt-5 flex items-center justify-between">
-          <a
-            className="flex items-center text-link gap-1 hover:brightness-140 transition-all duration-200"
-            href={`https://${p.deploy}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Site Demo
-            <LinkExternoIcon className="w-[15px] h-[15px] sm:w-[18px] sm:h-[18px]" />
-          </a>
-          <Link to={`/projetos/${p.id}`} className="flex items-center text-[12px] sm:text-[14px] py-2 px-3 rounded-[10px] bg-texto-suave/20 hover:bg-texto-suave/25 hover:scale-[1.05] transition-transform duration-200">
-            Detalhes{" ->"}
-          </Link>
-        </div>
-      </div>
-    </div>
+      </Aparecer>
+    </article>
   );
 }
 

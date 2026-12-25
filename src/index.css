@@ -1,187 +1,280 @@
 @import "tailwindcss";
 
-@theme {
-  --color-borda: #444444;
+/* Cores do tema escuro (padrão). O claro troca os valores logo abaixo. */
+@theme static {
   --color-fundo: #060b0a;
+  --color-superficie: #060b0a;
+  --color-painel: #0d1412;
+  --color-formulario: #0d1412;
+  --color-campo: rgb(248 248 248 / 0.07);
+  --color-cartao: rgb(53 96 90 / 0.15);
+  --color-imagem: #2e3a2f;
+  --color-etiqueta: rgb(248 248 248 / 0.1);
+  --color-etiqueta-neutra: rgb(248 248 248 / 0.1);
+  --color-selecao: rgb(136 184 118 / 0.15);
+  --color-alca: #f8f8f8;
+  --color-borda: #444444;
+  --color-borda-suave: rgb(167 167 167 / 0.2);
+  --color-texto: #f8f8f8;
+  --color-texto-suave: #a7a7a7;
+  --color-sobre-verde: #060b0a;
   --color-verde-escuro: #35605a;
   --color-verde: #88b876;
   --color-verde-claro: #cdeb85;
-  --color-verde-palido: #dbeab5;
-  --color-texto: #f8f8f8;
-  --color-texto-suave: #a7a7a7;
-  --color-cartao: #2e3a2f;
-  --color-link: #51a2ff;
+  --color-destaque: #88b876;
+  --color-realce: #cdeb85;
+}
+
+:root {
+  color-scheme: dark;
+  --degrade-1: #35605a;
+  --degrade-2: #88b876;
+  --degrade-3: #cdeb85;
+  /* Degradês próprios de um texto: mudam com o tema e o tamanho da tela */
+  --degrade-logo: linear-gradient(to right, var(--degrade-1), var(--degrade-2), var(--degrade-3));
+  --degrade-menu: var(--degrade-logo);
+  --degrade-software: linear-gradient(to right, var(--color-texto) 30%, var(--degrade-3));
+  --degrade-developer: var(--degrade-logo);
+  --brilho-botao: -4px 0 12px #35605ad9, 0 0 10px #88b87680, 4px 0 12px #cdeb8599;
+  --brilho-icone: -4px 0 12px #35605ad9, 0 0 10px #88b87680, 4px 0 12px #cdeb8599;
+  --brilho-forte: -8px 0 22px #35605a, 0 0 16px #88b876b3, 8px 0 22px #cdeb85cc;
+  --brilho-foto: -8px 0 22px #35605abf, 8px 0 22px #cdeb8566;
+  --brilho-tela: var(--brilho-foto);
+  --brilho-cartao: var(--brilho-botao);
+}
+
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --color-fundo: #f8f9f5;
+  --color-superficie: #ffffff;
+  --color-painel: #ffffff;
+  --color-formulario: #edf1e8;
+  --color-campo: #ffffff;
+  --color-cartao: #edf1e8;
+  --color-imagem: #e3e9dc;
+  --color-etiqueta: #ffffff;
+  --color-etiqueta-neutra: #ffffff;
+  --color-selecao: rgb(136 184 118 / 0.2);
+  --color-borda: #cbd6c4;
+  --color-borda-suave: #cbd6c4;
+  --color-texto: #0f1a16;
+  --color-texto-suave: #555f59;
+  --color-sobre-verde: #0f1a16;
+  --color-destaque: #35605a;
+  --color-realce: #35605a;
+  --degrade-2: #56875f;
+  --degrade-3: #7aaa68;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --color-formulario: rgb(248 248 248 / 0.06);
+    --color-campo: rgb(248 248 248 / 0.08);
+    --degrade-logo: linear-gradient(to right, #cdeb85, #88b876, #35605a);
+    --degrade-menu: linear-gradient(to right, #88b876, #abd27e, #cdeb85);
+    --degrade-software: linear-gradient(to right, #f8f8f8, #def0b3 80%, #cdeb85 95%);
+    --degrade-developer: linear-gradient(to right, #35605a, #88b876 70%, #a1ca7b);
+    --brilho-botao: -6px 0 16px #35605ad9, 0 0 12px #88b87680, 6px 0 16px #cdeb8599;
+    --brilho-icone: -5px 0 14px #35605acc, 5px 0 14px #cdeb858c;
+    --brilho-foto: -12px 0 34px #35605abf, 12px 0 34px #cdeb8566;
+    --brilho-tela: -10px 0 28px #35605abf, 10px 0 28px #cdeb8566;
+  }
+
+  :root[data-tema="claro"] {
+    --color-etiqueta: rgb(53 96 90 / 0.07);
+    --degrade-logo: linear-gradient(to right, #35605a, #56875f, #7aaa68);
+    --degrade-menu: var(--degrade-logo);
+    --degrade-software: linear-gradient(to right, #0f1a16, #2d524c 80%, #35605a 95%);
+    --degrade-developer: linear-gradient(to right, #35605a, #659464 70%, #7aaa68);
+    --brilho-foto: -12px 0 34px #35605a66, 12px 0 34px #a0c86473;
+    --brilho-cartao: -6px 0 16px #35605a66, 6px 0 16px #a0c86473;
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-fundo);
 }
 
 body {
   margin: 0;
-  box-sizing: border-box;
   font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
   color: var(--color-texto);
-  overflow-x: hidden;
 }
-:target {
+
+section[id] {
   scroll-margin-top: 100px;
 }
 
-.gradient-shadow {
-  position: relative;
-  transition: all 0.3s ease-in-out;
-  opacity: 0.9;
+:focus-visible {
+  outline: 2px solid var(--color-verde);
+  outline-offset: 3px;
 }
 
-.gradient-shadow::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1.05);
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-
-  background: linear-gradient(
-    to right,
-    var(--color-verde-escuro),
-    var(--color-verde),
-    var(--color-verde-claro)
-  ); 
-
-  filter: blur(
-    10px
-  );
-  opacity: 0.8;
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
-}
-
-.gradient-shadow:hover::before {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1.1);
-}
-
-.gradient-shadow:hover {
-  transform: translateY(-3px);
-  opacity: 1;
-}
-
-/* Cursor do texto digitando */
-.cursor-digitando {
-  display: inline-block;
-  width: 2px;
-  height: 1.1em;
-  margin-left: 4px;
-  vertical-align: text-bottom;
-  background: linear-gradient(to bottom, var(--color-verde-claro), var(--color-verde), var(--color-verde-escuro));
-  animation: piscar 1s step-end infinite;
-}
-
-@keyframes piscar {
-  50% {
-    opacity: 0;
+@layer components {
+  /* Texto em degradê, da esquerda para a direita */
+  .degrade {
+    background-image: linear-gradient(
+      to right,
+      var(--degrade-1),
+      var(--degrade-2),
+      var(--degrade-3)
+    );
+    background-clip: text;
+    color: transparent;
   }
-}
 
-/* BUBBLES
-   Sem filter: blur e animando só transform, para rodar bem no celular. */
-.blob-cont {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: min(400px, 100vw);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.8;
-}
+  /* Brilho verde dos botões. No hover, sobe e acende mais. */
+  .brilho,
+  .brilho-icone {
+    position: relative;
+    box-shadow: var(--brilho-botao);
+    transition: transform 0.3s ease-in-out;
+  }
 
-.blob {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--cor) 55%, transparent),
-    color-mix(in srgb, var(--cor) 25%, transparent) 50%,
-    transparent
-  );
-  will-change: transform;
-}
+  .brilho-icone {
+    box-shadow: var(--brilho-icone);
+  }
 
-.green {
-  --cor: var(--color-verde);
-  translate: -18% 0;
-  animation: green 10s infinite alternate ease-in-out;
-}
+  .brilho::after,
+  .brilho-icone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--brilho-forte);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+  }
 
-.dark-green {
-  --cor: var(--color-verde-escuro);
-  translate: 12% -16%;
-  animation: dark-green 12s infinite alternate ease-in-out;
-}
+  @media (hover: hover) {
+    .brilho:hover,
+    .brilho-icone:hover {
+      transform: translateY(-3px);
+    }
 
-.light-green {
-  --cor: var(--color-verde-claro);
-  translate: 12% 16%;
-  animation: light-green 14s infinite alternate ease-in-out;
-}
+    .brilho:hover::after,
+    .brilho-icone:hover::after {
+      opacity: 1;
+    }
+  }
 
-@keyframes green {
-  0%, 100% { transform: translate(-20%, 0%) scale(1); }
-  25% { transform: translate(-35%, 20%) scale(1.1); }
-  50% { transform: translate(15%, -20%) scale(1.3); }
-  75% { transform: translate(-30%, -30%) scale(1.2); }
-}
+  /* Brilho em volta de fotos e imagens */
+  .brilho-foto {
+    box-shadow: var(--brilho-foto);
+  }
 
-@keyframes dark-green {
-  0%, 100% { transform: translate(10%, -25%) scale(1.1); }
-  25% { transform: translate(-15%, -30%) scale(0.95); }
-  50% { transform: translate(30%, 10%) scale(1.2); }
-  75% { transform: translate(20%, 25%) scale(1.15); }
-}
+  /* Cursor do texto digitando */
+  .cursor-digitando {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    background: linear-gradient(to bottom, var(--color-verde-claro), var(--color-verde), var(--color-verde-escuro));
+    animation: piscar 1s step-end infinite;
+  }
 
-@keyframes light-green {
-  0%, 100% { transform: translate(20%, 25%) scale(1); }
-  25% { transform: translate(30%, 5%) scale(1.2); }
-  50% { transform: translate(0%, 35%) scale(1.3); }
-  75% { transform: translate(-10%, -5%) scale(1.15); }
-}
+  @keyframes piscar {
+    50% {
+      opacity: 0;
+    }
+  }
 
-.truncate-text-2-lines {
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+  /* Bolha discreta, ao lado das seções */
+  .bolha {
+    position: absolute;
+    z-index: -1;
+    width: 360px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, #35605a59, #35605a26 51%, #35605a00 99%);
+  }
 
-.swiper-button-prev,
-.swiper-button-next {
-  color: var(--color-verde) !important;
-}
-.swiper-pagination-bullet {
-  background: var(--color-verde) !important;
-  opacity: 0.3;
-}
-.swiper-pagination-bullet-active {
-  background: var(--color-verde) !important;
-  opacity: 1;
-}
+  @media (width >= 64rem) {
+    .bolha {
+      width: 520px;
+    }
+  }
 
-/* Foto da abertura */
-.flutuar {
-  animation: flutuar 6s ease-in-out infinite;
-}
+  /* Bolhas da abertura
+     Sem filter: blur e animando só transform, para rodar bem no celular. */
+  .blob-cont {
+    position: absolute;
+    width: 520px;
+    aspect-ratio: 1;
+    pointer-events: none;
+    z-index: -1;
+  }
 
-@keyframes flutuar {
-  50% {
-    transform: translateY(-14px);
+  .blob {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--cor) var(--forca), transparent),
+      color-mix(in srgb, var(--cor) calc(var(--forca) * 0.45), transparent) 51%,
+      transparent 99%
+    );
+    will-change: transform;
+  }
+
+  .green {
+    --cor: var(--color-verde);
+    --forca: 44%;
+    translate: -120px 20px;
+    animation: green 10s infinite alternate ease-in-out;
+  }
+
+  .dark-green {
+    --cor: var(--color-verde-escuro);
+    --forca: 55%;
+    translate: 60px -120px;
+    animation: dark-green 12s infinite alternate ease-in-out;
+  }
+
+  .light-green {
+    --cor: var(--color-verde-claro);
+    --forca: 40%;
+    translate: 80px 140px;
+    animation: light-green 14s infinite alternate ease-in-out;
+  }
+
+  @keyframes green {
+    0%, 100% { transform: translate(0%, 0%) scale(1); }
+    25% { transform: translate(-12%, 14%) scale(1.05); }
+    50% { transform: translate(18%, -12%) scale(1.15); }
+    75% { transform: translate(-8%, -18%) scale(1.1); }
+  }
+
+  @keyframes dark-green {
+    0%, 100% { transform: translate(0%, 0%) scale(1); }
+    25% { transform: translate(-16%, -6%) scale(0.95); }
+    50% { transform: translate(14%, 20%) scale(1.1); }
+    75% { transform: translate(8%, 28%) scale(1.05); }
+  }
+
+  @keyframes light-green {
+    0%, 100% { transform: translate(0%, 0%) scale(1); }
+    25% { transform: translate(10%, -14%) scale(1.08); }
+    50% { transform: translate(-14%, 8%) scale(1.15); }
+    75% { transform: translate(-20%, -18%) scale(1.05); }
+  }
+
+  /* Foto da abertura */
+  .flutuar {
+    animation: flutuar 6s ease-in-out infinite;
+  }
+
+  @keyframes flutuar {
+    50% {
+      transform: translateY(-14px);
+    }
   }
 }
 
@@ -195,5 +288,10 @@ body {
   .flutuar,
   .cursor-digitando {
     animation: none;
+  }
+
+  .brilho:hover,
+  .brilho-icone:hover {
+    transform: none;
   }
 }

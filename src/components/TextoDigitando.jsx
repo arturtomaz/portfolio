@@ -40,13 +40,13 @@ function TextoDigitando({ className }) {
   }, [indice, letras, apagando, frase, semMovimento]);
 
   return (
-    <h2 className={className}>
+    <p className={className}>
       <span className="sr-only">{frases.join(", ")}</span>
       <span aria-hidden="true" className="whitespace-pre">
         {semMovimento ? frase : frase.slice(0, letras)}
         <span className="cursor-digitando" />
       </span>
-    </h2>
+    </p>
   );
 }
 

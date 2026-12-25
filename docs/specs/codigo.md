@@ -12,9 +12,21 @@ Regras para código novo ou reescrito. O código antigo se ajusta nas tarefas do
 
 ## Dados
 
-- Conteúdo (projetos, certificados, tecnologias, links) fica em `src/data/`, não no JSX.
+- Conteúdo fica em `src/data/`, não no JSX:
+  - `portfolio_data.json`: `projetos`, `experiencias` e `stack`
+  - `menu.json`: itens do menu (o `id` é a âncora da seção)
+  - `links.json`: redes, currículo e formulário
 - `id` é único dentro de cada lista.
-- Todo projeto tem: `id`, `nome`, `descricao`, `tecnologias`, `deploy`, `github`, `caminho`, `imagens`.
+- Todo projeto tem: `id`, `nome`, `destaque`, `descricao`, `tecnologias`, `deploy`, `github`, `caminho`, `imagens`, `problema`, `oQueFiz`, `resultado`.
+- `provisorio: true` marca um projeto ainda sem conteúdo: a tela mostra os espaços reservados. Ao preencher, apague o campo. Sem ele, botão sem link não aparece.
+- `experiencias`: `id`, `cargo`, `empresa`, `periodo`, `descricao`, `foto`, `fotos` (cada uma com `src`, a miniatura, e `grande`, a que abre ao clicar); `logo: true` quando a imagem é um logo.
+- `stack.principais` lista os `id` da grade; `stack.areas` tem todos os itens da janela. `iconeClaro` é opcional, para o tema claro.
+
+## Navegação
+
+- `Layout` põe Header e Footer em todas as páginas.
+- Links para seções usam `LinkSecao` (ou `Botao` com `secao`), para funcionar também fora da Home.
+- Âncoras: `home`, `experience`, `projects`, `stack`, `about`, `contact`.
 
 ## Estilo
 

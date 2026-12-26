@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="grad0" x1="0" y1="0.5" x2="1" y2="0.5" gradientUnits="objectBoundingBox" gradientTransform="matrix(-0.407661 0.720878 -0.82646 -0.355581 1.094956 0.352498)">
+      <stop offset="0%" stop-color="#3F873F"/>
+      <stop offset="33%" stop-color="#3F8B3D"/>
+      <stop offset="63.7%" stop-color="#3E9638"/>
+      <stop offset="93.4%" stop-color="#3DA92E"/>
+      <stop offset="100%" stop-color="#3DAE2B"/>
+    </linearGradient>
+    <linearGradient id="grad1" x1="0" y1="0.5" x2="1" y2="0.5" gradientUnits="objectBoundingBox" gradientTransform="matrix(1.164877 -0.729447 0.855382 0.993376 0.005073 0.055399)">
+      <stop offset="13.8%" stop-color="#3F873F"/>
+      <stop offset="40.2%" stop-color="#52A044"/>
+      <stop offset="71.3%" stop-color="#64B749"/>
+      <stop offset="90.8%" stop-color="#6ABF4B"/>
+    </linearGradient>
+    <linearGradient id="grad2" x1="0" y1="0.5" x2="1" y2="0.5" gradientUnits="objectBoundingBox" gradientTransform="matrix(1.059908 0 0 0.900597 -0.04389 0.049518)">
+      <stop offset="9.2%" stop-color="#6ABF4B"/>
+      <stop offset="28.7%" stop-color="#64B749"/>
+      <stop offset="59.8%" stop-color="#52A044"/>
+      <stop offset="86.2%" stop-color="#3F873F"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 0)">
+    <g transform="translate(2.29, 0)">
+      <path d="M16.54 0.22C16.02 -0.08 15.37 -0.08 14.84 0.22L0.83 8.36C0.3 8.66 0 9.24 0 9.84L0 26.15C0 26.76 0.33 27.31 0.83 27.63L14.84 35.76C15.37 36.07 16.02 36.07 16.54 35.76L30.55 27.63C31.09 27.31 31.39 26.76 31.39 26.15L31.39 9.84C31.39 9.24 31.05 8.66 30.55 8.36L16.54 0.22Z" fill="url(#grad0)"/>
+    </g>
+    <g transform="translate(2.59, 0.06)">
+      <path d="M30.29 8.31L16.21 0.17C16.07 0.1 15.93 0.05 15.78 0L0 27.16C0.13 27.32 0.29 27.46 0.47 27.57L14.54 35.7C14.94 35.94 15.41 36.01 15.84 35.87L30.65 8.61C30.56 8.48 30.43 8.38 30.29 8.31Z" fill="url(#grad1)"/>
+    </g>
+    <g transform="translate(3.12, 0)">
+      <path d="M29.76 27.63C30.16 27.39 30.46 26.99 30.59 26.55L15.18 0.03C14.78 -0.04 14.35 0 13.98 0.23L0 8.34L15.08 36C15.28 35.96 15.51 35.9 15.71 35.8L29.76 27.63Z" fill="url(#grad2)"/>
+    </g>
+  </g>
+</svg>

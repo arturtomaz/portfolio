@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36" height="36.28" viewBox="0 0 36 36.28">
+  <g>
+    <g transform="translate(6.75, 24.19)">
+      <path d="M6.05 12.09C9.39 12.09 12.09 9.39 12.09 6.04L12.09 0L6.05 0C2.7 0 0 2.7 0 6.04C0 9.39 2.7 12.09 6.05 12.09Z" fill="#0ACF83"/>
+    </g>
+    <g transform="translate(6.75, 12.09)">
+      <path d="M0 6.05C0 2.7 2.7 0 6.05 0L12.09 0L12.09 12.1L6.05 12.1C2.7 12.1 0 9.4 0 6.05Z" fill="#A259FF"/>
+    </g>
+    <g transform="translate(6.75, 0)">
+      <path d="M0 6.05C0 2.7 2.7 0 6.05 0L12.09 0L12.09 12.09L6.05 12.09C2.7 12.09 0 9.39 0 6.05Z" fill="#F24E1E"/>
+    </g>
+    <g transform="translate(18.84, 0)">
+      <path d="M0 0L6.05 0C9.4 0 12.1 2.7 12.1 6.05C12.1 9.39 9.4 12.09 6.05 12.09L0 12.09L0 0Z" fill="#FF7262"/>
+    </g>
+    <g transform="translate(18.84, 12.09)">
+      <path d="M12.1 6.05C12.1 9.4 9.4 12.1 6.05 12.1C2.7 12.1 0 9.4 0 6.05C0 2.7 2.7 0 6.05 0C9.4 0 12.1 2.7 12.1 6.05Z" fill="#1ABCFE"/>
+    </g>
+  </g>
+</svg>

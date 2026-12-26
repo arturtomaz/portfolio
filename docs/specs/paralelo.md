@@ -11,7 +11,7 @@
 
 Só mudam em tarefa sequencial, nunca em paralelo:
 
-`package.json`, `package-lock.json`, `src/index.css`, `src/App.jsx`, `src/main.jsx`, `src/pages/Home.jsx`, `src/data/portfolio_data.json`, `CLAUDE.md`, `docs/specs/`
+`package.json`, `package-lock.json`, `src/index.css`, `src/App.jsx`, `src/main.jsx`, `src/pages/Home.jsx`, `src/data/`, `src/hooks/`, `src/components/icons/`, os componentes usados por mais de uma seção (`Aparecer`, `Bolha`, `Botao`, `Etiqueta`, `Layout`, `LinkSecao`, `RolarAoNavegar`, `Secao`, `SectionTitle`), `index.html`, `vercel.json`, `CLAUDE.md`, `docs/specs/`
 
 ## Cada agente
 

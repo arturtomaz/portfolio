@@ -1,17 +1,30 @@
-function Tecnologia(props) {
+import useTema from "../hooks/useTema";
+
+const TAMANHOS = {
+  grade: {
+    cartao:
+      "group h-24 gap-2 rounded-[12px] transition-transform duration-300 motion-safe:hover:scale-105 lg:h-[140px] lg:gap-3.5 lg:rounded-[15px]",
+    icone:
+      "size-[38px] transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 lg:size-[60px]",
+    nome: "text-[12px] leading-[15px] lg:text-[16px] lg:leading-[19px]",
+  },
+  janela: {
+    cartao: "h-[70px] gap-1.5 rounded-[10px] lg:h-24 lg:w-[86px] lg:gap-2.5 lg:rounded-[15px]",
+    icone: "size-7 lg:size-9",
+    nome: "text-[10px] leading-3 lg:text-[12px] lg:leading-[15px]",
+  },
+};
+
+// Cartão de uma tecnologia, na grade da seção ou na janela "Toda a stack".
+function Tecnologia({ tecnologia, tamanho = "grade" }) {
+  const { tema } = useTema();
+  const classes = TAMANHOS[tamanho];
+  const icone = (tema === "claro" && tecnologia.iconeClaro) || tecnologia.icone;
+
   return (
-    <div
-      className="group w-full aspect-square flex flex-col items-center justify-center gap-2 rounded-[15px] bg-verde/15 cursor-default transition-all duration-300 origin-top 
-                hover:scale-x-105 hover:scale-y-105"
-    >
-      <div className="w-[80px] h-[80px] flex items-center justify-center group-hover:rotate-12 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_var(--color-verde-claro)] transition-all duration-300">
-        <img
-          className="w-full h-full object-contain"
-          src={`/tech-icons/${props.icone}`}
-          alt=""
-        />
-      </div>
-      <h1 className="font-semibold">{props.nome}</h1>
+    <div className={`flex flex-col items-center justify-center bg-cartao ${classes.cartao}`}>
+      <img src={`/stack/${icone}`} alt="" className={`object-contain ${classes.icone}`} />
+      <span className={`text-center font-semibold ${classes.nome}`}>{tecnologia.nome}</span>
     </div>
   );
 }

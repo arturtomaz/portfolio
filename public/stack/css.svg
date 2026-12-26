@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36" height="36" viewBox="0 0 36 36">
+  <g>
+    <g transform="translate(2.46, 0.38)">
+      <path d="M2.83 31.72L0 0L31.08 0L28.25 31.71L15.52 35.24L2.83 31.72Z" fill="#1572B6"/>
+    </g>
+    <g transform="translate(18, 2.97)">
+      <path d="M0 29.95L10.28 27.1L12.7 0L0 0L0 29.95Z" fill="#33A9DC"/>
+    </g>
+    <g transform="translate(18, 6.59)">
+      <path d="M0 7.87L5.15 7.87L5.5 3.89L0 3.89L0 0L9.75 0L9.66 1.04L8.7 11.76L0 11.76L0 7.87Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(9.49, 20.3)">
+      <path d="M8.53 4.27L8.52 4.27L4.18 3.1L3.91 0L0 0L0.55 6.11L8.52 8.32L8.53 8.31L8.53 4.27Z" fill="#EBEBEB"/>
+    </g>
+    <g transform="translate(18.01, 18.19)">
+      <path d="M4.81 0L4.34 5.21L0 6.38L0 10.43L7.97 8.22L8.03 7.56L8.71 0L4.81 0Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(8.27, 6.59)">
+      <path d="M9.74 0L9.74 3.89L0.35 3.89L0.27 3.02L0.09 1.04L0 0L9.74 0ZM9.73 7.87L9.73 11.76L5.45 11.76L5.37 10.89L5.2 8.92L5.1 7.87L9.73 7.87Z" fill="#EBEBEB"/>
+    </g>
+  </g>
+</svg>

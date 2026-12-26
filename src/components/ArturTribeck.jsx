@@ -1,13 +1,14 @@
-function ArturTribeck() {
+import LinkSecao from "./LinkSecao";
+
+function ArturTribeck({ onClick }) {
   return (
-    <div className="flex-1">
-      <a
-        href=""
-        className="text-[20px] font-bold bg-gradient-to-r from-verde-claro via-verde to-verde-escuro text-transparent bg-clip-text duration-[300ms] hover:opacity-[0.8]"
-      >
-        Artur Tribeck
-      </a>
-    </div>
+    <LinkSecao
+      secao="home"
+      onClick={onClick}
+      className="degrade text-[17px] font-bold whitespace-nowrap transition-opacity duration-300 hover:opacity-80 bg-(image:--degrade-logo) lg:text-[20px] lg:leading-6"
+    >
+      Artur Tribeck
+    </LinkSecao>
   );
 }
 

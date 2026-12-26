@@ -1,4 +1,4 @@
-import menu from "../data/menu.json";
+import { menu } from "../data/conteudo";
 import MenuItem from "./MenuItem";
 import RedesSociais from "./RedesSociais";
 

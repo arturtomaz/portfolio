@@ -15,7 +15,7 @@ Status: `a fazer`, `fazendo`, `pronto`.
 
 ## Pendente de conteúdo
 
-- Textos, imagens e links dos dois projetos em destaque.
+- Textos, imagens e links dos dois projetos em destaque. Até lá, a seção fica oculta.
 - Verso das fotos da experiência, se um dia forem girar.
 
 ## A confirmar antes de apagar

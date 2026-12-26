@@ -7,6 +7,7 @@ import IdiomasIcon from "../components/icons/IdiomasIcon";
 import LinkSecao from "../components/LinkSecao";
 import Secao from "../components/Secao";
 import Selecao from "../components/Selecao";
+import { temProjetos } from "../data/conteudo";
 import links from "../data/links.json";
 
 const IDIOMAS = [
@@ -130,10 +131,12 @@ function About() {
                 <CurriculoIcon className="size-5" />
                 Meu currículo
               </a>
-              <LinkSecao secao="projects" className={`${BOTAO} border-destaque text-destaque`}>
-                <CodigoIcon className="size-5" />
-                Meus projetos
-              </LinkSecao>
+              {temProjetos && (
+                <LinkSecao secao="projects" className={`${BOTAO} border-destaque text-destaque`}>
+                  <CodigoIcon className="size-5" />
+                  Meus projetos
+                </LinkSecao>
+              )}
             </div>
           </Aparecer>
         </div>

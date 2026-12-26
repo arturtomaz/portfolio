@@ -2,7 +2,7 @@ import Botao from "../components/Botao";
 import SetaCimaIcon from "../components/icons/SetaCimaIcon";
 import LinkSecao from "../components/LinkSecao";
 import links from "../data/links.json";
-import menu from "../data/menu.json";
+import { menu } from "../data/conteudo";
 
 function voltarAoTopo() {
   const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

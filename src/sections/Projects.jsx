@@ -1,9 +1,7 @@
 import Bolha from "../components/Bolha";
 import Projeto from "../components/Projeto";
 import Secao from "../components/Secao";
-import portfolio_data from "../data/portfolio_data.json";
-
-const destaques = portfolio_data.projetos.filter((projeto) => projeto.destaque);
+import { destaques } from "../data/conteudo";
 
 function Projects() {
   return (

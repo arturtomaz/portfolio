@@ -6,6 +6,7 @@ import Etiqueta from "../components/Etiqueta";
 import TextoDigitando from "../components/TextoDigitando";
 import EmailIcon from "../components/icons/EmailIcon";
 import SetaDiagonalIcon from "../components/icons/SetaDiagonalIcon";
+import { temProjetos } from "../data/conteudo";
 
 const tecnologias = ["Vue", "TypeScript", "React Native", "PostgreSQL"];
 
@@ -66,10 +67,12 @@ function HeroArea() {
 
         <Aparecer atraso={0.6} className="lg:mt-5">
           <div className="flex gap-5 lg:gap-8">
-            <Botao secao="projects" className="flex-1 lg:w-[158px] lg:flex-none">
-              Projetos
-              <SetaDiagonalIcon className="-ml-1 h-[17px] w-[17px]" />
-            </Botao>
+            {temProjetos && (
+              <Botao secao="projects" className="flex-1 lg:w-[158px] lg:flex-none">
+                Projetos
+                <SetaDiagonalIcon className="-ml-1 h-[17px] w-[17px]" />
+              </Botao>
+            )}
             <Botao secao="contact" className="flex-1 lg:w-[158px] lg:flex-none">
               Contato
               <EmailIcon className="h-[15px] w-[15px]" />

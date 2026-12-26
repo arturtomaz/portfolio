@@ -1,3 +1,4 @@
+import { temProjetos } from "../data/conteudo";
 import About from "../sections/About";
 import Contato from "../sections/Contato";
 import Experiencia from "../sections/Experiencia";
@@ -10,7 +11,7 @@ function Home() {
     <>
       <HeroArea />
       <Experiencia />
-      <Projects />
+      {temProjetos && <Projects />}
       <Stack />
       <About />
       <Contato />

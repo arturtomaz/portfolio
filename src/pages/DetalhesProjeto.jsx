@@ -10,23 +10,22 @@ import SetaDireitaIcon from "../components/icons/SetaDireitaIcon";
 import SetaEsquerdaIcon from "../components/icons/SetaEsquerdaIcon";
 import LinhaProjeto from "../components/LinhaProjeto";
 import LinkSecao from "../components/LinkSecao";
-import portfolio_data from "../data/portfolio_data.json";
+import { projetos, temProjetos } from "../data/conteudo";
 
 const BOTAO = "flex-1 lg:max-w-[170px] lg:text-[14px]";
 const ICONE = "size-[17px] lg:size-4";
 
 function DetalhesProjeto() {
   const { id } = useParams();
-  const { projetos } = portfolio_data;
   const indice = projetos.findIndex((p) => String(p.id) === id);
 
   if (indice === -1) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-8 px-6 py-20 text-center">
         <h1 className="text-[28px] font-semibold lg:text-[34px]">Projeto não encontrado.</h1>
-        <Botao secao="projects" className="px-6">
+        <Botao secao={temProjetos ? "projects" : "home"} className="px-6">
           <SetaEsquerdaIcon className="size-4" />
-          Voltar para os projetos
+          {temProjetos ? "Voltar para os projetos" : "Voltar para a Home"}
         </Botao>
       </div>
     );

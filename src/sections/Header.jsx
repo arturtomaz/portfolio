@@ -8,7 +8,7 @@ import MenuItem from "../components/MenuItem";
 import RedesSociais from "../components/RedesSociais";
 import FecharIcon from "../components/icons/FecharIcon";
 import MenuIcon from "../components/icons/MenuIcon";
-import menu from "../data/menu.json";
+import { menu, temProjetos } from "../data/conteudo";
 
 const SECOES = ["home", "experience", "projects", "stack", "about", "contact"];
 const COMPUTADOR = "(width >= 64rem)";
@@ -49,8 +49,9 @@ function useSecaoAtiva() {
     };
   }, [naHome]);
 
-  // Stack não está no menu: conta como Projetos.
-  if (naHome) return secao === "stack" ? "projects" : secao;
+  // Stack não está no menu: conta como o item que vem antes dela.
+  if (naHome && secao === "stack") return temProjetos ? "projects" : "experience";
+  if (naHome) return secao;
   return pathname.startsWith("/projetos/") ? "projects" : null;
 }
 

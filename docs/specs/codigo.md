@@ -15,10 +15,12 @@ Regras para código novo ou reescrito. O código antigo se ajusta nas tarefas do
 - Conteúdo fica em `src/data/`, não no JSX:
   - `portfolio_data.json`: `projetos`, `experiencias` e `stack`
   - `menu.json`: itens do menu (o `id` é a âncora da seção)
+  - `conteudo.js`: o que está publicado (`projetos`, `destaques`, `menu`); os componentes leem daqui, não direto do JSON
   - `links.json`: redes, currículo e formulário
 - `id` é único dentro de cada lista.
 - Todo projeto tem: `id`, `nome`, `destaque`, `descricao`, `tecnologias`, `deploy`, `github`, `caminho`, `imagens`, `problema`, `oQueFiz`, `resultado`.
-- `provisorio: true` marca um projeto ainda sem conteúdo: a tela mostra os espaços reservados. Ao preencher, apague o campo. Sem ele, botão sem link não aparece.
+- `provisorio: true` marca um projeto ainda sem conteúdo: ele fica fora do site. Sem nenhum projeto em destaque publicado, a seção Projetos e os links para ela somem (`conteudo.js`). Ao preencher, apague o campo e tudo volta.
+- Botão de site ou GitHub sem link não aparece.
 - `experiencias`: `id`, `cargo`, `empresa`, `periodo`, `descricao`, `foto`, `fotos` (cada uma com `src`, a miniatura, e `grande`, a que abre ao clicar); `logo: true` quando a imagem é um logo.
 - `stack.principais` lista os `id` da grade; `stack.areas` tem todos os itens da janela. `iconeClaro` é opcional, para o tema claro.
 

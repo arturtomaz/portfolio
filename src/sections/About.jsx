@@ -122,11 +122,14 @@ function About() {
 
           <Aparecer atraso={0.1}>
             <div className="flex flex-col gap-3 lg:flex-row lg:gap-4">
+              {/* Sozinho, o botão não ocupa a largura toda no celular e no tablet. */}
               <a
                 href={links.curriculo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${BOTAO} border-verde bg-verde font-semibold text-sobre-verde`}
+                className={`${BOTAO} border-verde bg-verde font-semibold text-sobre-verde ${
+                  temProjetos ? "" : "w-[180px] lg:w-auto"
+                }`}
               >
                 <CurriculoIcon className="size-5" />
                 Meu currículo

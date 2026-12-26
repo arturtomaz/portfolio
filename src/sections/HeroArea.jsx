@@ -66,14 +66,18 @@ function HeroArea() {
         </ul>
 
         <Aparecer atraso={0.6} className="lg:mt-5">
-          <div className="flex gap-5 lg:gap-8">
+          <div className="flex justify-center gap-5 lg:justify-start lg:gap-8">
             {temProjetos && (
               <Botao secao="projects" className="flex-1 lg:w-[158px] lg:flex-none">
                 Projetos
                 <SetaDiagonalIcon className="-ml-1 h-[17px] w-[17px]" />
               </Botao>
             )}
-            <Botao secao="contact" className="flex-1 lg:w-[158px] lg:flex-none">
+            {/* Sozinho, o botão não ocupa a largura toda no celular e no tablet. */}
+            <Botao
+              secao="contact"
+              className={`lg:w-[158px] lg:flex-none ${temProjetos ? "flex-1" : "w-[180px]"}`}
+            >
               Contato
               <EmailIcon className="h-[15px] w-[15px]" />
             </Botao>

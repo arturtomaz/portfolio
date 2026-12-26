@@ -43,7 +43,7 @@
       "cargo": "Estágio em Desenvolvimento Front End",
       "empresa": "Blueticket",
       "periodo": "01/2026 – hoje",
-      "descricao": "Desenvolvi o modo 100% offline do app de validação de ingressos e a validação em lote, que saiu de cerca de 2 s por ingresso para instantânea.",
+      "descricao": "Aprimorei o modo offline do app de validação de ingressos: um só celular baixa os dados do evento e os outros os recebem a partir dele, pela rede local. No aplicativo desktop de impressão e validação, identifiquei um gargalo de cerca de 2 segundos por ingresso, propus ao time de back-end uma rota de validação em lote e desenvolvi a interface de seleção múltipla, tornando o processo instantâneo.",
       "foto": {
         "src": "/fotos/blueticket.webp",
         "alt": "Artur em frente ao painel de 20 anos da Blueticket"
